@@ -17,11 +17,10 @@ Ads stay off until you add your AdSense ID. Nothing shows in the claude.ai copy 
 3. Ads for web games may also need you to apply for **H5 Games Ads** (in AdSense, or via the form on Google's
    "Ad Placement API" page). Say Rim Rush is an HTML5 game.
 
-## 2. Turn them on in the game
+## 2. Turn them on in the game (done on 2026-12-06 with ID ca-pub-1107476407561995)
 1. Find your publisher ID in AdSense (Account > Account information). It looks like `ca-pub-1234567890123456`.
 2. Tell Claude the ID, or put it in `config.js` as `adClient: 'ca-pub-...'`.
 3. AdSense will ask for an `ads.txt` file. Claude can add it to the kboss1421.github.io repo (it has to be at the top of the domain).
-4. To try it first, set `adTest: true` to show Google's test ads, then switch it back to `false`.
 
 ## Good to know
 - Ad money depends on players. A rough guide for web games is a few dollars per 1,000 ads shown, so it adds up with lots of players.

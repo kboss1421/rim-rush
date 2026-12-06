@@ -95,6 +95,8 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
 .status{font-size:14px;text-align:center;opacity:.85;margin:4px 0 12px;min-height:20px}
 @media (orientation:landscape) and (max-height:600px){.sheet{justify-content:flex-end!important;align-items:stretch!important}.sheet .card{width:min(52vw,440px)!important;max-height:100dvh!important;border-radius:22px 0 0 22px!important;padding:14px 14px 14px 16px;padding-right:calc(14px + env(safe-area-inset-right))}.card{padding:14px 16px}}
 </style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1107476407561995"
+     crossorigin="anonymous" data-ad-frequency-hint="90s"></script>
 </head>
 <body>
 <canvas id="c"></canvas>
@@ -134,7 +136,7 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
       <b>You play only as your own player.</b> When a teammate has the ball, tap <b>Call</b> to ask for it or <b>Cut</b> to burst to the rim.<br>
       <b>Stamina</b>: running tires players out (the bar over your head). Tired players are slower and shoot worse, and tired teammates sub out for fresh ones from the bench at dead balls. You stay in and catch your breath during stoppages.<br>
       <b>Jump ball</b>: every game starts with a tip. Tap <b>Jump</b> as the ball peaks.<br>
-      <b>Defense</b>: Block and Steal. Reaching and crashing into shooters are <b>fouls</b>: shooting fouls give free throws (hold and release Shoot in the green), and every foul after the bonus limit gives two. Bulldozing a set defender is a <b>charge</b>.<br>
+      <b>Defense</b>: Block and Steal. There are no fouls, so swipe and contest as much as you want.<br>
       <b>3v3</b> is half court, first to 11 or 21: after a steal or defensive rebound, take it back past the arc. <b>5v5</b> is full court with four quarters, a 24-second shot clock and all five positions.<br>
       <b>Career</b>: pick a team and play full seasons and playoffs. <b>Team management</b> lets you draft players, set your starters and draw up game plans. Online, the teammates you pick come from your team.<br>
       <b>Shop</b>: finish challenges to unlock gear. <b>Upgrades</b>: online and career games earn points to raise your player's overall rating.
@@ -932,6 +934,8 @@ function tipWin(p){
 // ---------- fouls and free throws ----------
 const BONUS=()=>FULL?5:7;
 const planOf=t=>S.plans[t]||DEF_PLAN();
+// no referee calls: fouls, charges and free throws are switched off (the code stays, unused)
+const NO_FOULS=true;
 function foulOn(d){d.pf=(d.pf||0)+1;S.tf[d.team]=(S.tf[d.team]||0)+1;snd('whistle');fx('vib',d.team);
   fx('txt',['FOUL #'+d.num+' ('+d.pf+')',d.x,2.7,d.z,'#ffd166',16,null]);}
 // a foul away from a shot: side-out, or two shots once the team is in the bonus
@@ -1064,7 +1068,7 @@ function releaseShot(p,q){
   const o=nearestOpp(p),c=o.d,air=o.p&&o.p.y>0.15;
   let pr,foul=null;
   // shooting foul: a defender crashing into the shooter (more often at the rim, and when pressing)
-  if(!s.ft&&o.p&&c<0.85&&(air||s.lay)&&!(o.p.down>0)&&S.mode==='play'){
+  if(!NO_FOULS&&!s.ft&&o.p&&c<0.85&&(air||s.lay)&&!(o.p.down>0)&&S.mode==='play'){
     const ch=(s.lay?0.19:0.09)*(1.15-0.4*clamp(o.p.defB||0,0,1))*(planOf(o.p.team).d==='press'?1.3:1);
     if(Math.random()<ch){foul={p,n:three?3:2};foulOn(o.p);fx('ban',['SHOOTING FOUL',1.1,'#ffd166']);}
   }
@@ -1135,7 +1139,7 @@ function attemptSteal(d){
   d.stun=0.35;
   // a missed swipe can be a reach-in foul (swiping at a shooter is a shooting foul)
   let fc=(isUser(d)?0.2:0.05)*(1.1-0.45*clamp(d.defB||0,0,1))*(planOf(d.team).d==='press'?1.4:1);if(h.shooting)fc*=1.8;
-  if(Math.random()<fc){
+  if(!NO_FOULS&&Math.random()<fc){
     if(h.shooting&&!h.shooting.ft){const n=!h.shooting.lay&&isThree(h.x,h.z)?3:2;h.shooting=null;foulOn(d);fx('ban',['SHOOTING FOUL',1.1,'#ffd166']);setupFT(h,n);}
     else commonFoul(d,h,'REACH-IN FOUL');
   }
@@ -1480,7 +1484,7 @@ function dunkFace(p){
   else if(D.k==='rev')p.face=toHoop+Math.PI*Math.min(1,u*1.6);
 }
 function chargeCheck(h,q){
-  if(S.mode!=='play'||ball.state!=='held'||ball.holder!==h||h.shooting||q.team===h.team||S.t<(h.chargeCd||0))return;
+  if(NO_FOULS||S.mode!=='play'||ball.state!=='held'||ball.holder!==h||h.shooting||q.team===h.team||S.t<(h.chargeCd||0))return;
   const v=hyp(h.vx,h.vz);if(v<4.2||hyp(q.vx,q.vz)>1||q.stun>0||q.down>0||q.y>0.1)return;
   const dx=q.x-h.x,dz=q.z-h.z,d=hyp(dx,dz)||1;if((dx*h.vx+dz*h.vz)/(d*v)<0.75)return;
   h.chargeCd=S.t+2.5;if(Math.random()>(isUser(h)?(h.burst>0?0.14:0.07):0.012))return;
@@ -2455,7 +2459,7 @@ function drawHUD(){
     ctx.globalAlpha=a;txt(S.banner,W/2,H*0.2,Math.round(Math.min(40,W/10.5,(W-30)*1.55/Math.max(1,S.banner.length))*sc),S.bannerCol,'center',6);ctx.globalAlpha=1;
   }
   if(S.needClear&&S.off===S.myTeam&&S.mode==='play'&&ball.state==='held')txt('Take it past the arc',W/2,top+ph+20,15,'#ffd166','center',4);
-  {const tf=S.tf||[0,0],bn=BONUS(),fc=t=>tf[t]>=bn?'#ffd166':'rgba(255,255,255,0.55)';
+  if(!NO_FOULS){const tf=S.tf||[0,0],bn=BONUS(),fc=t=>tf[t]>=bn?'#ffd166':'rgba(255,255,255,0.55)';
     txt('FOULS '+tf[L]+(tf[L]>=bn?' · BONUS':''),px+12,top+ph+10,10,fc(L),'left',3);txt((tf[R]>=bn?'BONUS · ':'')+'FOULS '+tf[R],px+pw-12,top+ph+10,10,fc(R),'right',3);}
   const cm=ctxMode();
   if(S.mode==='tip'){const u=userP();txt(u.tipJ?'':S.tipToss?'JUMP!':'Tap JUMP as the ball peaks',W/2,top+ph+34,S.tipToss?22:15,'#ffd166','center',4);}
@@ -2979,10 +2983,9 @@ function renderMascots(){
 const ADS={on:false,paid:store.get('paid',false)};
 function initAds(){
   try{if(!CFG.adClient||!/^ca-pub-\d{10,20}$/.test(CFG.adClient)||window.top!==window||/mock/.test(location.search))return;}catch(e){return;}
-  const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';
-  sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.adClient;
-  sc.setAttribute('data-ad-client',CFG.adClient);sc.setAttribute('data-ad-frequency-hint','90s');if(CFG.adTest)sc.setAttribute('data-adbreak-test','on');
-  document.head.appendChild(sc);
+  // the AdSense script tag is in <head>; add it here only if a page copy is missing it
+  if(!document.querySelector('script[src*="adsbygoogle.js"]')){const sc=document.createElement('script');sc.async=true;sc.crossOrigin='anonymous';
+    sc.src='https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='+CFG.adClient;sc.setAttribute('data-ad-frequency-hint','90s');document.head.appendChild(sc);}
   window.adsbygoogle=window.adsbygoogle||[];window.adBreak=window.adConfig=function(o){window.adsbygoogle.push(o);};
   ADS.on=true;window.adConfig({preloadAdBreaks:'on',sound:muted?'off':'on'});
   $('adReward').classList.remove('hide');
