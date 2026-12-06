@@ -1016,7 +1016,7 @@ async function leaveMatch(stayOnScreen){
   if(stayOnScreen)showOnlineMain();
 }
 const CODE_CH='ABCDEFGHJKMNPQRSTUVWXYZ23456789';
-const canOnline=()=>!!NET.room&&!(CLOUD.sb&&!CLOUD.user);
+const canOnline=()=>!!NET.room;
 async function hostGame(){
   if(!canOnline()||NET.mr)return;
   let code='';for(let i=0;i<4;i++)code+=CODE_CH[(Math.random()*CODE_CH.length)|0];
@@ -1064,9 +1064,9 @@ function openOnline(){
   showOnlineMain();
   if(!NET.ready)onlineMsg('Connecting...');
   else if(!NET.room)onlineMsg(CLOUD.sb?'Could not reach the game server. Check your internet and try again.':'Online play is not set up in this copy of the game.');
-  else if(CLOUD.sb&&!CLOUD.user)onlineMsg('Sign in from Account to play online.');
+  else if(CLOUD.sb&&!CLOUD.user)onlineMsg('Playing as a guest. Sign in from Account to play ranked games.');
   else onlineMsg('You are OVR '+ovrOf(SAVE.attrs)+(CLOUD.prof?'  ·  '+tierOf(CLOUD.prof.rating)[1]+' '+CLOUD.prof.rating:'')+'.');
-  $('onHint').textContent=CLOUD.sb?'Games between two signed-in players are ranked. Your friends need this same game link.':'Online play works on this game\'s claude.ai link. To play friends, share that link with them from the game\'s page on claude.ai.';
+  $('onHint').textContent=CLOUD.sb?'Anyone with this game link can play, no account needed. Games between two signed-in players are ranked.':'Online play works on this game\'s claude.ai link. To play friends, share that link with them from the game\'s page on claude.ai.';
   for(const id of['hostBtn','joinBtn','findBtn'])$(id).disabled=!canOnline();
 }
 function findMatch(){
