@@ -1,6 +1,6 @@
 // Offline support: keeps the game playable with no connection.
 // Bump VERSION whenever any file changes so phones pick up the update.
-const VERSION = 'rimrush-v10';
+const VERSION = 'rimrush-v11';
 const FILES = ['./', './index.html', './config.js','./manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {

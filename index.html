@@ -1789,6 +1789,7 @@ const isAndroid=/Android/i.test(navigator.userAgent),isIOS=/iPhone|iPad|iPod/i.t
 const installed=()=>{try{return navigator.standalone===true||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: standalone)').matches||/android-app:/.test(document.referrer);}catch(e){return false;}};
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();PWA_EVT=e;$('pwaBtn').classList.remove('hide');});
 if(installed())$('getApp').classList.add('hide');
+try{if(window.top!==window){const l=$('apkLink');l.removeAttribute('download');l.target='_blank';l.rel='noopener';}}catch(e){const l=$('apkLink');l.removeAttribute('download');l.target='_blank';}
 $('getApp').onclick=()=>{show('appBox');$('appAndroid').classList.toggle('hide',isIOS);$('appIos').classList.toggle('hide',isAndroid);};
 $('pwaBtn').onclick=async()=>{if(!PWA_EVT)return;try{PWA_EVT.prompt();await PWA_EVT.userChoice;}catch(e){}PWA_EVT=null;$('pwaBtn').classList.add('hide');};
 $('appDone').onclick=()=>{show('menu');refreshMenu();};
