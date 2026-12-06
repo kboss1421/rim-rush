@@ -1,6 +1,8 @@
 # Turning on real-money stat point packs
 
-The store is built into the game (Upgrades screen): 10 points for $0.99, 60 for $4.99, 130 for $9.99.
+The store is built into the game: stat points in Upgrades (10 points for $0.99, 60 for $4.99, 130 for $9.99)
+and team mascots in the Shop ($0.99 each, one for each of the 8 career teams). Prices are in USD before tax:
+Stripe adds no tax unless you turn on Stripe Tax.
 The server code is already deployed to Supabase. It only needs two keys from Stripe. Until you add them,
 tapping a pack says "The store isn't switched on yet."
 
