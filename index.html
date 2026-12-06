@@ -223,6 +223,10 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
     <div class="ovr"><span id="ovrNum">60</span><small>OVR</small></div>
     <div class="status" id="upPts"></div>
     <div id="attrList"></div>
+    <div class="lbl" style="margin-top:14px">Get more points</div>
+    <div id="shopList"></div>
+    <div class="hint" id="shopMsg" style="text-align:center;margin-top:6px"></div>
+    <div class="hint" style="text-align:center"><a href="info.html" target="_blank" rel="noopener" style="color:#8fbcff">Prices, refunds and contact</a></div>
     <div class="lbl" style="margin-top:14px">Your moves</div>
     <div id="moveList"></div>
     <div class="hint" style="margin-top:12px">Online: 3 points for every game you finish, plus 3 more when you win. Career: 1 point a game, 1 more for a win, 1 more for a playoff win and 5 for a title. Upgrades apply to your player in every game.</div>
@@ -261,6 +265,7 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
   </div>
 </div>
 
+<div id="toast" class="hide" style="position:fixed;left:50%;top:calc(env(safe-area-inset-top) + 18px);transform:translateX(-50%);z-index:99;background:#21b35a;color:#fff;font-weight:900;font-size:16px;padding:12px 20px;border-radius:14px;box-shadow:0 6px 20px rgba(0,0,0,.4);text-align:center;max-width:90vw"></div>
 <div id="career" class="ov hide">
   <div class="card set">
     <div class="hd">Career</div>
@@ -275,6 +280,9 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
       <div class="sub" id="crNext" style="text-align:center;white-space:pre-line"></div>
       <button class="big" id="crPlay">PLAY NEXT GAME</button>
       <button class="big alt" id="crTeam">TEAM MANAGEMENT</button>
+      <button class="ghost" id="crSwitch">Switch to another team</button>
+      <div id="crSwBox" class="hide"><div class="lbl">Pick your new team</div><div id="crSwList"></div>
+        <div class="hint" style="margin-top:6px">You take over that team's record and schedule. Your player, roster and game plans come with you.</div></div>
       <div class="hint" id="crLast" style="text-align:center;white-space:pre-line;margin-top:14px"></div>
       <div class="lbl">Standings</div>
       <div id="crTable"></div>
@@ -1831,7 +1839,7 @@ async function pullSave(){
 }
 async function onSignedIn(user){
   CLOUD.user=user;
-  await pullSave();await loadCloudProfile();
+  await pullSave();await loadCloudProfile();await claimPurchases();
   refreshAcct();refreshMenu();lobbyPresence();
 }
 function acMsg(t){$('acStatus').textContent=t;}
@@ -1902,7 +1910,7 @@ async function initCloud(){
   }catch(e){CLOUD.sb=null;}
   CLOUD.ready=true;
   if(CLOUD.sb){try{const{data}=await CLOUD.sb.auth.getSession();if(data&&data.session)await onSignedIn(data.session.user);}catch(e){}}
-  refreshAcct();refreshMenu();
+  refreshAcct();refreshMenu();afterPayment();
 }
 // Supabase Realtime wrapped to look like the room API the netcode uses: each peer's state is merged from broadcasts, membership comes from presence.
 async function sbRoom(sb){
@@ -2659,6 +2667,23 @@ $('gpPace').addEventListener('click',e=>{const v=e.target.dataset&&e.target.data
 $('gpClr1').onclick=()=>{myPlan().r[GP_WHO]=[];saveSave();drawBoard();};
 $('gpClr').onclick=()=>{myPlan().r=[[],[],[],[]];saveSave();drawBoard();};
 $('crTeam').onclick=()=>openTeam('career');
+$('crSwitch').onclick=()=>{const b=$('crSwBox');b.classList.toggle('hide');if(!b.classList.contains('hide'))renderSwitch();};
+function renderSwitch(){
+  const C=SAVE.career,el=$('crSwList');el.textContent='';if(!C)return;
+  if(C.phase==='po'){const d=document.createElement('div');d.className='hint';d.textContent='You can switch teams during the regular season or after the playoffs.';el.appendChild(d);return;}
+  for(const t of LEAGUE){
+    const row=document.createElement('div');row.className='prow';
+    const chip=document.createElement('div');chip.className='chip';chip.style.cssText='width:22px;height:22px;border-radius:7px;flex:0 0 22px;margin-right:10px;background:'+TEAM_OPTS[t.col][0]+';box-shadow:inset 0 -6px 0 '+TEAM_OPTS[t.col][1];
+    const n=document.createElement('div');n.className='pn';n.textContent=t.city+' '+t.name;
+    const o=document.createElement('div');o.className='po';o.textContent='OVR '+teamR(t.k)+'   '+C.rec[t.k][0]+'-'+C.rec[t.k][1];
+    const b=document.createElement('button');
+    if(t.k===C.team){b.className='sm on';b.textContent='Yours';b.disabled=true;}
+    else{b.className='sm go';b.textContent='Switch';b.onclick=()=>{
+      if(!confirm('Switch to the '+t.city+' '+t.name+'?'))return;
+      C.team=t.k;C.last='You switched to the '+t.city+' '+t.name+'.';saveSave();$('crSwBox').classList.add('hide');renderCareer();};}
+    row.appendChild(chip);row.appendChild(n);row.appendChild(o);row.appendChild(b);el.appendChild(row);
+  }
+}
 $('tmDone').onclick=()=>{if(TM_FROM==='online')openOnline();else openCareer();};
 // online: pick which of your players come with you
 function renderOnTeam(){
@@ -2814,7 +2839,52 @@ $('openShop').onclick=()=>{show('shop');renderShop();};
 $('shopDone').onclick=()=>{show('menu');refreshMenu();};
 
 // --- Upgrades ---
+// ---------- store: buy stat points (Stripe checkout on the website app) ----------
+const PACKS=[{k:'p10',pts:10,price:'$0.99'},{k:'p60',pts:60,price:'$4.99',tag:'Popular'},{k:'p130',pts:130,price:'$9.99',tag:'Best value'}];
+function toast(t,ms,col){const el=$('toast');el.textContent=t;el.style.background=col||'#21b35a';el.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>el.classList.add('hide'),ms||3500);}
+function renderShop(){
+  const el=$('shopList');el.textContent='';
+  for(const P of PACKS){
+    const row=document.createElement('div');row.className='prow';
+    const n=document.createElement('div');n.className='pn';n.textContent=P.pts+' stat points';
+    const o=document.createElement('div');o.className='po';o.textContent=P.tag||'';o.style.color='#ffd166';
+    const b=document.createElement('button');b.className='sm go';b.textContent=P.price;b.onclick=()=>buyPack(P);
+    row.appendChild(n);row.appendChild(o);row.appendChild(b);el.appendChild(row);
+  }
+}
+async function buyPack(P){
+  const msg=t=>{$('shopMsg').textContent=t;};
+  if(!CLOUD.sb||/mocksb/.test(location.search)){msg('Buying points works in the Rim Rush app and at kboss1421.github.io/rim-rush.');return;}
+  if(!CLOUD.user){msg('Sign in from Account first, so the points go to your account.');return;}
+  msg('Opening checkout...');
+  try{
+    const{data}=await CLOUD.sb.auth.getSession();const tok=data&&data.session&&data.session.access_token;if(!tok){msg('Sign in again from Account, then try again.');return;}
+    const r=await fetch(CFG.supabaseUrl+'/functions/v1/create-checkout',{method:'POST',headers:{'Content-Type':'application/json',Authorization:'Bearer '+tok,apikey:CFG.supabaseKey},body:JSON.stringify({pack:P.k})});
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok||!j.url){msg(j.error||'Checkout could not open. Try again in a moment.');return;}
+    store.set('paying',Date.now());location.href=j.url;
+  }catch(e){msg('Checkout could not open. Check your connection.');}
+}
+// add any bought or gifted points that are waiting on the server
+async function claimPurchases(){
+  if(!CLOUD.sb||!CLOUD.user||!CLOUD.sb.rpc)return 0;
+  try{
+    const{data,error}=await CLOUD.sb.rpc('claim_purchases');if(error)return 0;
+    const n=data|0;if(n>0){SAVE.upPts+=n;store.set('save',SAVE);saveSave();refreshMenu();if(!$('upg').classList.contains('hide'))renderUpg();toast('+'+n+' STAT POINTS! Spend them in Upgrades.',5000);}
+    return n;
+  }catch(e){return 0;}
+}
+async function afterPayment(){
+  const q=new URLSearchParams(location.search),paid=q.get('paid');if(paid==null)return;
+  try{history.replaceState(null,'',location.pathname);}catch(e){}
+  if(paid!=='1'){toast('Payment cancelled. Nothing was charged.',3500,'#555b75');return;}
+  toast('Payment done! Adding your points...',6000);
+  for(let i=0;i<8;i++){if(await claimPurchases())return;await sleep(2500);}
+  toast('Your points are still on the way. They will show up next time you open the game.',6000);
+}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)claimPurchases();});
 function renderUpg(){
+  renderShop();
   const a=SAVE.attrs;$('ovrNum').textContent=ovrOf(a);
   $('upPts').textContent=SAVE.upPts===1?'1 upgrade point to spend':SAVE.upPts+' upgrade points to spend';
   const el=$('attrList');el.textContent='';
