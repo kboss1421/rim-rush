@@ -1253,7 +1253,10 @@ async function pullSave(){
   try{
     const{data}=await sb.from('saves').select('data').eq('id',id).maybeSingle();
     const c=data&&data.data;
-    if(c&&c.save&&(+c.save.t||0)>SAVE.t){
+    // Keep whichever save has played more games; only on a tie does the newer one win (so progress is never wiped).
+    const prog=o=>[(+o.onGames|0),(+o.games|0)],cp=c&&c.save?prog(c.save):null,lp=prog(SAVE);
+    const cloudWins=c&&c.save&&(cp[0]!==lp[0]?cp[0]>lp[0]:cp[1]!==lp[1]?cp[1]>lp[1]:Math.min(+c.save.t||0,Date.now())>SAVE.t);
+    if(cloudWins){
       const ns=normSave(c.save);for(const k of Object.keys(SAVE))delete SAVE[k];Object.assign(SAVE,ns);store.set('save',SAVE);
       const np=normProf(c.prof);for(const k of Object.keys(PROF))delete PROF[k];Object.assign(PROF,np);store.set('profile',PROF);
       applyLooks();
