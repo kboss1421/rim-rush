@@ -1,6 +1,6 @@
 // Offline support: keeps the game playable with no connection.
 // Bump VERSION whenever any file changes so phones pick up the update.
-const VERSION = 'rimrush-v9';
+const VERSION = 'rimrush-v10';
 const FILES = ['./', './index.html', './config.js','./manifest.webmanifest', './apple-touch-icon.png', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
@@ -17,6 +17,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   if (new URL(e.request.url).origin !== self.location.origin) return; // server and library calls go straight to the network
+  if (/\.(apk|mobileconfig)$/i.test(new URL(e.request.url).pathname)) return; // app downloads go straight to the network
   e.respondWith(
     fetch(e.request).then(res => {
       const copy = res.clone();
