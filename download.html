@@ -44,12 +44,13 @@
   <div class="card" id="android">
     <span class="yours hide-me">YOUR PHONE</span>
     <h2>Android</h2>
-    <a class="btn green" href="RimRush.apk" download="RimRush.apk">DOWNLOAD FOR ANDROID</a>
-    <ol>
-      <li>If Chrome says the file might be harmful, tap <b>Download anyway</b>.</li>
-      <li>Open the download and tap <b>Install</b>. If asked, allow installs from your browser.</li>
-      <li>Open <b>Rim Rush</b> from your home screen. It updates by itself.</li>
+    <button class="btn green" id="andInstall">INSTALL ON ANDROID</button>
+    <ol id="andSteps">
+      <li>Open this page in <b>Chrome</b>.</li>
+      <li>Tap the <b>&#8942;</b> menu at the top right, then <b>Install app</b> (or <b>Add to Home screen</b>).</li>
+      <li>Open <b>Rim Rush</b> from your home screen. It plays full screen and updates by itself.</li>
     </ol>
+    <p class="muted">Installed the old RimRush.apk and it closes on launch? Uninstall it (hold the icon &rsaquo; App info &rsaquo; Uninstall), then install with the button above.</p>
   </div>
 
   <div class="card" id="iphone">
@@ -84,11 +85,13 @@
   for(const id of['android','iphone','pc']){const c=document.getElementById(id),tag=c.querySelector('.yours');if(id===mine){c.classList.add('me');main.insertBefore(c,document.querySelector('.card'));}else tag.remove();}
   let evt=null;
   addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e;});
-  document.getElementById('pcInstall').onclick=async()=>{
+  const inst=steps=>async()=>{
     if(evt){evt.prompt();try{await evt.userChoice;}catch(e){}evt=null;return;}
-    document.getElementById('pcSteps').style.outline='2px solid #ffd166';document.getElementById('pcSteps').style.borderRadius='8px';
-    document.getElementById('pcSteps').scrollIntoView({behavior:'smooth',block:'center'});
+    const s=document.getElementById(steps);s.style.outline='2px solid #ffd166';s.style.borderRadius='8px';
+    s.scrollIntoView({behavior:'smooth',block:'center'});
   };
+  document.getElementById('pcInstall').onclick=inst('pcSteps');
+  document.getElementById('andInstall').onclick=inst('andSteps');
   if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script>
 </body>
