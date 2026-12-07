@@ -102,6 +102,23 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
 #ovGrade{font-size:16px;font-weight:900;margin-bottom:6px}
 .stars{color:#ffd166;letter-spacing:1px}
 .opt .seg button{font-size:13px;min-height:38px}
+.bpTop{display:flex;gap:12px;align-items:center;margin:4px 0 12px}
+.bpTier{width:64px;height:64px;flex:0 0 64px;border-radius:16px;background:linear-gradient(180deg,#ff3b4f,#b50d22);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;font-weight:900;font-size:28px;line-height:1;box-shadow:inset 0 -4px 0 rgba(0,0,0,.25)}
+.bpTier small{font-size:10px;opacity:.8;margin-bottom:2px}
+.bpprem{background:rgba(255,209,102,.08);border:1px solid rgba(255,209,102,.3);border-radius:14px;padding:12px;text-align:center}
+.chal{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.08)}
+.chal .xp{font-weight:900;color:#ffd166;font-size:13px;white-space:nowrap}.chal.done{opacity:.55}.chal.done .bar i{background:#21b35a}
+.bphead{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:6px;font-size:12px;opacity:.7;text-align:center;margin:8px 0 4px}
+.bprow{display:grid;grid-template-columns:30px minmax(0,1fr) minmax(0,1fr);gap:6px;padding:4px 0}
+.bprow .tn{font-weight:900;color:rgba(255,255,255,.45);display:flex;align-items:center;justify-content:center}
+.bprow.got .tn{color:#ffd166}.bprow.cur .tn{color:#7dffa0}
+.bpc{border-radius:12px;background:rgba(255,255,255,.06);padding:6px 4px;display:flex;flex-direction:column;gap:4px;align-items:center;justify-content:space-between;text-align:center;min-height:92px}
+.bpc.p{background:rgba(255,209,102,.1);border:1px solid rgba(255,209,102,.25)}.bpc.lk{opacity:.5}
+.bpc .rn{font-size:12px;font-weight:700;line-height:1.2}
+.bpc .chip{width:30px;height:30px;border-radius:9px}
+.bpc .sm{min-height:30px;font-size:12px;padding:0 10px}
+.xmasbar{background:linear-gradient(180deg,rgba(200,16,46,.25),rgba(31,122,58,.25));border:1px solid rgba(255,255,255,.18);border-radius:14px;padding:10px 12px;margin:2px 0 12px;font-size:13px;line-height:1.4}
+.xmasbar b{color:#ffd166;letter-spacing:1px}
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1107476407561995"
      crossorigin="anonymous" data-ad-frequency-hint="90s"></script>
@@ -114,6 +131,7 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
   <div class="card">
     <div class="logo">RIM RUSH<span id="logoSub">3 V 3</span></div>
     <div class="me" id="meLine"></div>
+    <div class="xmasbar hide" id="xmasBar"><b>&#10052; HOLIDAY EVENT &#10052;</b><br>Snow on the menu, the North Pole court, Santa hats on the CPU and a free gift every day until Jan 15.<button class="sm go" id="giftBtn" style="display:block;width:100%;margin-top:8px;background:#c8102e">Open today's gift</button></div>
     <div class="lbl">CPU opponent</div>
     <div class="seg" id="diffSeg"><button data-v="easy">Rookie</button><button data-v="normal">Pro</button><button data-v="hard">Legend</button></div>
     <div class="lbl">Game</div>
@@ -134,6 +152,7 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
     <button class="big" id="openMC" style="background:linear-gradient(180deg,#ffd75e,#e8a213);color:#241600;box-shadow:0 6px 0 #9a6a05">MY CAREER</button>
     <button class="big" id="openCareer" style="background:linear-gradient(180deg,#b47dff,#7a3fe0);box-shadow:0 6px 0 #4b2394">FRANCHISE</button>
     <button class="big alt" id="openOnline">PLAY ONLINE</button>
+    <button class="big" id="openPass" style="background:linear-gradient(180deg,#ff3b4f,#b50d22);box-shadow:0 6px 0 #6a0614;font-size:17px">HOLIDAY BATTLE PASS</button>
     <div class="grid2">
       <button class="ghost" id="openLocker">Locker Room</button>
       <button class="ghost" id="openShop">Shop</button>
@@ -159,6 +178,7 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
       <b>Franchise</b>: pick a team and play full seasons and playoffs. <b>Team management</b> lets you draft, trade, sign free agents, set your starters and draw up game plans. Online, the teammates you pick come from your team.<br>
       <b>Tickets</b>: every game earns tickets (more for wins and good grades). Spend them in the Shop on celebrations, ball trails and gear.<br>
       <b>Replays</b>: big plays get an instant replay, and after a game you can watch your highlights.<br>
+      <b>Holiday Battle Pass</b>: every game earns pass XP, and daily and weekly challenges earn a lot more. Each tier unlocks a free reward, and the Premium Pass ($4.99) adds a gold reward on every tier. <b>Holiday event</b> (until Jan 15): open a free gift every day and play on the snowy North Pole court.<br>
       <b>Shop</b>: finish challenges to unlock gear. <b>Upgrades</b>: online and career games earn points to raise your player's overall rating.
     </details>
   </div>
@@ -209,6 +229,7 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
     <div class="lbl">Ball</div><div class="chips" id="pBall"></div>
     <div class="lbl">Celebration (after you score)</div><div class="chips" id="pCel"></div>
     <div class="lbl">Ball trail</div><div class="chips" id="pTrail"></div>
+    <div class="lbl">Title (from the Battle Pass)</div><div class="chips" id="pTitle"></div>
     <div class="lbl">Home court</div><div id="pCourt"></div>
     <div class="hint" style="margin-top:6px">Your court and ball are used when you host a game online, and in every game vs the CPU. Win challenges to unlock more courts.</div>
     <div class="lbl" style="opacity:.5">Drag your player to spin them. More gear unlocks in the Shop.</div>
@@ -229,6 +250,30 @@ input.tx{width:100%;min-height:46px;border-radius:12px;border:1px solid rgba(255
     <div id="mascotList"></div>
     <div class="hint" id="mascotMsg" style="text-align:center;margin-top:6px"></div>
     <button class="big" id="shopDone">DONE</button>
+  </div>
+</div>
+
+<div id="pass" class="ov hide">
+  <div class="card set">
+    <div class="hd" style="color:#ff6a7a">&#x1F384; Holiday Battle Pass</div>
+    <div class="sub" id="bpSeason" style="text-align:center;margin-top:0"></div>
+    <div class="bpTop"><div class="bpTier"><small>TIER</small><span id="bpTierN">0</span></div>
+      <div style="flex:1;min-width:0"><div class="ds" id="bpXpTxt"></div><div class="bar" style="height:10px;border-radius:5px"><i id="bpXpBar" style="background:linear-gradient(90deg,#ff3b4f,#ffd166)"></i></div></div></div>
+    <div class="bpprem">
+      <div class="nm2" style="color:#ffd166">&#9733; Premium Pass</div>
+      <div class="ds" id="bpPremTxt"></div>
+      <button class="big" id="bpBuy" style="background:linear-gradient(180deg,#ffd75e,#e8a213);color:#241600;box-shadow:0 6px 0 #9a6a05;margin-top:10px">UNLOCK PREMIUM &middot; $4.99</button>
+      <div class="status hide" id="bpPremOn" style="color:#7dffa0;margin:8px 0 0">Premium Pass active. Thanks for supporting Rim Rush!</div>
+      <div class="hint" id="bpMsg" style="text-align:center;margin:6px 0 0"></div>
+    </div>
+    <div class="lbl" style="margin-top:14px">Daily challenges &middot; <span id="bpDayLeft"></span></div><div id="bpDaily"></div>
+    <div class="lbl" style="margin-top:12px">Weekly challenges &middot; <span id="bpWeekLeft"></span></div><div id="bpWeekly"></div>
+    <div class="row" style="justify-content:space-between;margin-top:14px"><div class="lbl" style="margin:0">Rewards</div><button class="sm go" id="bpClaimAll">Claim all</button></div>
+    <div class="bphead"><span>Tier</span><span>Free</span><span style="color:#ffd166">&#9733; Premium</span></div>
+    <div id="bpTrack"></div>
+    <div class="hint" style="margin-top:10px">Every game earns pass XP: more for wins, good grades and online games. Challenges earn a lot more. Buying Premium gives you the gold rewards for every tier you already reached. Rewards you claim stay yours after the season ends.</div>
+    <div class="hint" style="text-align:center"><a href="info.html" target="_blank" rel="noopener" style="color:#8fbcff">Prices, refunds and contact</a></div>
+    <button class="big" id="bpDone">DONE</button>
   </div>
 </div>
 
@@ -472,7 +517,9 @@ let QLEN=store.get('qlen',120);if(![120,180,300].includes(QLEN))QLEN=120;
 const TEAM_OPTS={blue:['#2d7dff','#1c4fb5','#ffffff'],green:['#21b35a','#137a3a','#ffffff'],purple:['#8a4dff','#5a2bb8','#ffffff'],black:['#2f3440','#171a22','#ffffff'],
   orange:['#ff8a1f','#c25a0a','#ffffff'],teal:['#16b8b0','#0c7d78','#ffffff'],pink:['#ff5fa8','#b8326f','#ffffff'],gold:['#e8b923','#1d1d1d','#111111'],
   midnight:['#1b2a6b','#0c1338','#ffcc33'],lime:['#9be22d','#5e9a12','#111111'],white:['#f2f2f2','#c9ced6','#1d4fb5'],maroon:['#7a1f2b','#4a0f18','#ffcc33'],
-  champ:['#111111','#e8b923','#ffcc33'],red:['#ff4747','#a82424','#ffe066']};
+  champ:['#111111','#e8b923','#ffcc33'],red:['#ff4747','#a82424','#ffe066'],
+  xmas:['#c8102e','#ffffff','#ffd700'],sweater:['#c8102e','#1f7a3a','#ffffff'],candy:['#f4f4f4','#e8102e','#e8102e'],evergreen:['#1f7a3a','#0f4a22','#ffd700'],
+  frost:['#bfe9ff','#2a6fa0','#0c2a40'],gingerbread:['#9a5523','#5e3212','#ffffff']};
 const TEAM_KEYS=['blue','green','purple','black','orange','teal'];
 const SKIN_OPTS=['#f1c27d','#e0ac69','#c68642','#a0693d','#8d5524','#5c3a1e'];
 const HAIRCOL_OPTS=['#151515','#3d2817','#6b4423','#c9a25a','#d8d8d8','#d63c3c'];
@@ -482,13 +529,20 @@ const SLEEVE_OPTS=['none','#ffffff','#222831','#ff4747','#2d7dff'];
 const HAIR_STYLES=['bald','buzz','hightop','afro','mohawk'];
 const HAIR_NAMES={bald:'Bald',buzz:'Buzz',hightop:'High-top',afro:'Afro',mohawk:'Mohawk',flattop:'Flat-top',dreads:'Dreads',spiky:'Spiky',topknot:'Top knot'};
 const ALL_HAIR=Object.keys(HAIR_NAMES);
-const ACC_NAMES={goggles:'Goggles',shades:'Shades',wrist:'Wristbands',knee:'Knee sleeve',beard:'Beard',chain:'Gold chain',crown:'Crown',tattoo:'Arm tattoo',mask:'Face mask'};
+const ACC_NAMES={goggles:'Goggles',shades:'Shades',wrist:'Wristbands',knee:'Knee sleeve',beard:'Beard',chain:'Gold chain',crown:'Crown',tattoo:'Arm tattoo',mask:'Face mask',santa:'Santa hat',antlers:'Reindeer antlers',rednose:'Red nose',scarf:'Holiday scarf',earmuffs:'Earmuffs',star:'Tree-topper star',cape:'Santa cape',icechain:'Frost chain'};
 const BALLS={classic:{a:'#ffb46b',b:'#d4501a',s:'#4a1f08',name:'Classic'},gold:{a:'#fff3a8',b:'#c9940f',s:'#6b4a00',name:'Gold'},
   fire:{a:'#ffe066',b:'#ff3a0a',s:'#5a1200',name:'Fire'},ice:{a:'#f0fdff',b:'#4aa8f0',s:'#1d4f7a',name:'Ice'},
   neon:{a:'#eaffd0',b:'#3cd62c',s:'#0d4a08',name:'Neon'},galaxy:{a:'#c9a8ff',b:'#2a145e',s:'#ffffff',name:'Galaxy'},diamond:{a:'#ffffff',b:'#7fd8ff',s:'#2a7fae',name:'Diamond'},
-  chrome:{a:'#ffffff',b:'#8e9aa8',s:'#363e4a',name:'Chrome'},camo:{a:'#a3b585',b:'#4f5d36',s:'#2a2f1c',name:'Camo'},retro:{a:'#ff9ad5',b:'#6a5cff',s:'#ffffff',name:'Retro'}};
-const CELS={none:{n:'None'},raise:{n:'Arms up'},point:{n:'Point to the sky'},flex:{n:'Flex'},chest:{n:'Chest pound'},shush:{n:'Shush'},flap:{n:'Wings'},bow:{n:'Take a bow'},hop:{n:'Hop hop'},spin:{n:'Spin'}};
-const TRAILS={none:{n:'None'},white:{n:'White',c:'#ffffff'},gold:{n:'Gold',c:'#ffcc33'},blue:{n:'Ice blue',c:'#7fd8ff'},green:{n:'Neon',c:'#7dff3a'},pink:{n:'Pink',c:'#ff5fa8'},fire:{n:'Flame',c:'#ff5a1a'},rainbow:{n:'Rainbow',c:'rainbow'}};
+  chrome:{a:'#ffffff',b:'#8e9aa8',s:'#363e4a',name:'Chrome'},camo:{a:'#a3b585',b:'#4f5d36',s:'#2a2f1c',name:'Camo'},retro:{a:'#ff9ad5',b:'#6a5cff',s:'#ffffff',name:'Retro'},
+  candycane:{a:'#ffffff',b:'#e8102e',s:'#ffffff',name:'Candy Cane'},ornament:{a:'#ff9aa8',b:'#c8102e',s:'#ffd700',name:'Red Ornament'},ornament2:{a:'#9cf0b0',b:'#1f7a3a',s:'#ffd700',name:'Green Ornament'},
+  snowball:{a:'#ffffff',b:'#cfe3f0',s:'#9fc7e0',name:'Snowball'},gingerbread:{a:'#e0a066',b:'#9a5523',s:'#ffffff',name:'Gingerbread'},frostbite:{a:'#e6f4ff',b:'#3f6fd8',s:'#ffffff',name:'Frostbite'},
+  tinsel:{a:'#fff3a8',b:'#e8a213',s:'#c8102e',name:'Gold Tinsel'},northstar:{a:'#ffffff',b:'#1b2a6b',s:'#ffd700',name:'North Star'}};
+const CELS={none:{n:'None'},raise:{n:'Arms up'},point:{n:'Point to the sky'},flex:{n:'Flex'},chest:{n:'Chest pound'},shush:{n:'Shush'},flap:{n:'Wings'},bow:{n:'Take a bow'},hop:{n:'Hop hop'},spin:{n:'Spin'},roof:{n:'Jingle bells'},clap:{n:'Hot cocoa clap'},salute:{n:'Elf salute'},dance:{n:'Reindeer shimmy'}};
+const TRAILS={none:{n:'None'},white:{n:'White',c:'#ffffff'},gold:{n:'Gold',c:'#ffcc33'},blue:{n:'Ice blue',c:'#7fd8ff'},green:{n:'Neon',c:'#7dff3a'},pink:{n:'Pink',c:'#ff5fa8'},fire:{n:'Flame',c:'#ff5a1a'},rainbow:{n:'Rainbow',c:'rainbow'},
+  candy:{n:'Candy cane',c:'#e8102e',c2:'#ffffff'},tinsel:{n:'Tinsel',c:'#ffd700',c2:'#dfe6ee'},aurora:{n:'Northern lights',c:'#5dffc0',c2:'#a46bff'},snowfall:{n:'Snowfall',c:'#ffffff'},
+  holly:{n:'Holly',c:'#1f7a3a',c2:'#e8102e'},frost:{n:'Frost',c:'#9fe0ff'},sleigh:{n:'Sleigh bells',c:'#ffd700',c2:'#c8102e'}};
+// titles: shown under your name on the menu and on the match intro card (online players see yours)
+const TITLES={elf:'Elf on the Court',snowballer:'Snowballer',nice:'Nice List',naughty:'Naughty List',sleigh:'Sleigh Rider',giftgiver:'Gift Giver',frosty:'Ice Cold',jolly:'Jolly Legend'};
 // Home courts: the home player's court and ball are used for the game (online: the host's).
 // kind 'out' = blacktop and outdoor courts, 'in' = gyms and arenas. need = what unlocks it.
 const COURTS={
@@ -498,6 +552,7 @@ const COURTS={
   rooftop:{kind:'out',name:'Rooftop',need:['games',15],desc:'Play 15 games',floor:'#464b58',paint:'#7b3fd1',apron:'#262934',line:'#ffffff',wall:'#14162a',sky:'#1b1d3a',grain:'rgba(255,255,255,0.04)',stars:1},
   cage:{kind:'out',name:'The Cage',need:['ankles',25],desc:'Break 25 ankles',floor:'#5b5f66',paint:'#c43a3a',apron:'#3a3d44',line:'#ffffff',wall:'#20242c',sky:'#6c7686',grain:'rgba(0,0,0,0.08)'},
   forest:{kind:'out',name:'Forest',need:['threes',50],desc:'Make 50 threes',floor:'#b98b55',paint:'#3f7d4a',apron:'#1f4d2b',line:'#f4f1e0',wall:'#183020',sky:'#2c4a33',grain:'rgba(80,50,20,0.15)'},
+  northpole:{kind:'out',name:'North Pole',ev:1,snow:1,need:['xmas',1],desc:'Play a game during the holiday event',floor:'#eef6fb',paint:'#c8102e',apron:'#1f7a3a',line:'#1f7a3a',wall:'#2a4f6e',sky:'#9fc7e0',grain:'rgba(120,150,180,0.10)'},
   lava:{kind:'out',name:'Lava',need:['dunks',40],desc:'Dunk 40 times',floor:'#2a2024',paint:'#ff4a1c',apron:'#7a1508',line:'#ffb020',wall:'#1a0f10',sky:'#3a1a14',grain:'rgba(255,90,30,0.08)'},
   gym:{kind:'in',name:'Rec gym',floor:'#e2b47a',paint:'#2d6fd6',apron:'#c99a5e',line:'#ffffff',wall:'#3b4250',sky:'#262b36',grain:'rgba(120,70,20,0.14)',crowd:0.2},
   school:{kind:'in',name:'High school',need:['games',5],desc:'Play 5 games',floor:'#dcae72',paint:'#8a1f2b',apron:'#8a1f2b',line:'#ffffff',wall:'#4a121b',sky:'#22161a',grain:'rgba(120,70,20,0.14)',crowd:0.5},
@@ -507,7 +562,7 @@ const COURTS={
   rose:{kind:'in',name:'Rose',need:['steals',30],desc:'Get 30 steals',floor:'#f2a7c4',paint:'#d95f92',apron:'#7a2f57',line:'#ffffff',wall:'#4a1f38',sky:'#24101c',grain:'rgba(120,30,70,0.12)',crowd:0.7},
   royal:{kind:'in',name:'Royal',need:['wins',25],desc:'Win 25 games',floor:'#7b55c9',paint:'#5a35a6',apron:'#ffcc33',line:'#ffffff',wall:'#2a1650',sky:'#150a2a',grain:'rgba(255,255,255,0.07)',crowd:0.9},
   finals:{kind:'in',name:'Finals',need:['titles',1],desc:'Win a career championship',floor:'#caa06a',paint:'#111111',apron:'#e8b923',line:'#ffe9a8',wall:'#0b0b0b',sky:'#050505',grain:'rgba(90,50,10,0.16)',crowd:1}};
-const courtOpen=k=>{const c=COURTS[k];return!!c&&(!c.need||(SAVE[c.need[0]]||0)>=c.need[1]);};
+const courtOpen=k=>{const c=COURTS[k];return!!c&&(!c.need||(SAVE[c.need[0]]||0)>=c.need[1]||(c.ev&&xmasOn()));};
 const BUILDS={
   PG:{name:'Point guard',sc:0.92,spd:1.08,shoot:1.06,reach:-0.1,fin:0.97,hdl:1.18,hint:'Fastest, with the best handles. Runs the offense.'},
   SG:{name:'Shooting guard',sc:0.95,spd:1.05,shoot:1.1,reach:-0.06,fin:1,hdl:1.08,hint:'The best jump shooter. Quick off the dribble.'},
@@ -603,6 +658,57 @@ const MASCOTS={
   knights:{n:'Sir Dunks',k:'knight',fur:'#c9ced6',lt:'#e23b3b'},
   wolves:{n:'Howl',k:'dog',fur:'#8d95a3',lt:'#dde2e8'}};
 let MASC_OWN=new Set((store.get('mascots',[])||[]).filter(k=>MASCOTS[k]));
+// ---------- battle pass data: Holiday Hoops (Season 1) ----------
+// Premium is bought once per season ($4.99, purchases.item = BP.key). Ownership of claimed items lives in SAVE.bpOwn, so it lasts past the season.
+const BP={id:'s1',name:'Holiday Hoops',key:'bp_s1',price:'$4.99',end:Date.UTC(2027,0,16,8),tiers:40,per:1000,dXp:250,wXp:1000};
+const XMAS={start:Date.UTC(2026,11,1,8),end:BP.end};
+let BP_PREM=!!store.get('bpPrem_'+BP.id,false);
+function tzOff(){return new Date().getTimezoneOffset()*6e4;}
+function dayNo(){return Math.floor((Date.now()-tzOff())/864e5);}
+function weekNo(){return Math.floor((dayNo()+3)/7);}
+function xmasOn(){const n=Date.now();return n>=XMAS.start&&n<XMAS.end;}
+// item id -> [kind, value, display name (optional)]
+const BP_ITEMS={
+  bp_ball_candycane:['ball','candycane'],bp_ball_ornament:['ball','ornament'],bp_ball_ornament2:['ball','ornament2'],bp_ball_snowball:['ball','snowball'],
+  bp_ball_gingerbread:['ball','gingerbread'],bp_ball_frostbite:['ball','frostbite'],bp_ball_tinsel:['ball','tinsel'],bp_ball_northstar:['ball','northstar'],
+  bp_tr_candy:['trail','candy'],bp_tr_tinsel:['trail','tinsel'],bp_tr_aurora:['trail','aurora'],bp_tr_snowfall:['trail','snowfall'],bp_tr_holly:['trail','holly'],bp_tr_frost:['trail','frost'],bp_tr_sleigh:['trail','sleigh'],
+  bp_cel_roof:['cel','roof'],bp_cel_clap:['cel','clap'],bp_cel_salute:['cel','salute'],bp_cel_dance:['cel','dance'],
+  bp_acc_santa:['acc','santa'],bp_acc_antlers:['acc','antlers'],bp_acc_rednose:['acc','rednose'],bp_acc_scarf:['acc','scarf'],bp_acc_earmuffs:['acc','earmuffs'],
+  bp_acc_star:['acc','star'],bp_acc_cape:['acc','cape'],bp_acc_icechain:['acc','icechain'],
+  bp_team_xmas:['team','xmas','Santa jersey'],bp_team_sweater:['team','sweater','Ugly sweater jersey'],bp_team_candy:['team','candy','Candy cane jersey'],
+  bp_team_evergreen:['team','evergreen','Evergreen jersey'],bp_team_frost:['team','frost','Frost jersey'],bp_team_gingerbread:['team','gingerbread','Gingerbread jersey'],
+  bp_shoe_evergreen:['shoe','#1f7a3a','Evergreen shoes'],bp_shoe_snow:['shoe','#eef6fb','Snow shoes'],bp_shoe_cranberry:['shoe','#a3002a','Cranberry shoes'],bp_shoe_tinsel:['shoe','#e8a213','Tinsel shoes'],
+  bp_band_evergreen:['band','#1f7a3a','Evergreen headband'],bp_band_red:['band','#c8102e','Santa red headband'],
+  bp_sleeve_snow:['sleeve','#eef6fb','Snow arm sleeve'],bp_sleeve_evergreen:['sleeve','#1f7a3a','Evergreen arm sleeve'],
+  bp_title_elf:['title','elf'],bp_title_snowballer:['title','snowballer'],bp_title_nice:['title','nice'],bp_title_naughty:['title','naughty'],
+  bp_title_sleigh:['title','sleigh'],bp_title_giftgiver:['title','giftgiver'],bp_title_frosty:['title','frosty'],bp_title_jolly:['title','jolly']};
+// [free, premium] for tiers 1..40. 't:N' = tickets, 'p:N' = stat points, anything else is an item above.
+const BP_TRACK=[
+  ['bp_acc_santa','bp_team_xmas'],['t:100','bp_tr_candy'],['bp_title_elf','bp_cel_roof'],['t:100','bp_ball_candycane'],['bp_shoe_snow','p:3'],
+  ['t:150','bp_acc_antlers'],['bp_band_red','bp_team_sweater'],['t:150','bp_tr_tinsel'],['p:2','bp_acc_rednose'],['bp_ball_snowball','bp_title_naughty'],
+  ['t:150','bp_cel_clap'],['bp_title_nice','bp_ball_ornament'],['t:200','t:300'],['bp_tr_snowfall','bp_team_candy'],['p:2','bp_acc_scarf'],
+  ['t:200','bp_tr_holly'],['bp_sleeve_snow','bp_shoe_cranberry'],['t:200','bp_ball_gingerbread'],['bp_team_evergreen','p:4'],['p:3','bp_title_sleigh'],
+  ['t:250','bp_acc_earmuffs'],['bp_ball_ornament2','bp_cel_salute'],['t:250','bp_team_frost'],['bp_band_evergreen','bp_tr_frost'],['p:3','bp_ball_frostbite'],
+  ['t:250','bp_sleeve_evergreen'],['bp_title_snowballer','bp_shoe_tinsel'],['t:300','t:500'],['p:3','bp_team_gingerbread'],['bp_shoe_evergreen','bp_acc_cape'],
+  ['t:300','bp_tr_aurora'],['p:3','bp_cel_dance'],['bp_title_giftgiver','p:5'],['t:300','bp_ball_tinsel'],['p:4','bp_title_frosty'],
+  ['t:350','bp_acc_icechain'],['t:350','p:5'],['p:4','bp_ball_northstar'],['t:400','bp_tr_sleigh'],['bp_title_jolly','bp_acc_star']];
+// challenge pools; stats come from each game (g = games, w = wins, on = online games, gr = B+ or better, np = played on the North Pole court)
+const BP_DAILY=[{k:'g',n:3,t:'Play 3 games'},{k:'w',n:2,t:'Win 2 games'},{k:'pts',n:40,t:'Score 40 points'},{k:'threes',n:6,t:'Make 6 threes'},
+  {k:'dunks',n:4,t:'Dunk 4 times'},{k:'steals',n:4,t:'Get 4 steals'},{k:'blocks',n:3,t:'Block 3 shots'},{k:'ast',n:5,t:'Get 5 assists'},
+  {k:'reb',n:8,t:'Grab 8 rebounds'},{k:'perfects',n:5,t:'Hit 5 perfect releases'},{k:'ankles',n:2,t:'Break 2 ankles'},{k:'gr',n:1,t:'Get a B+ grade or better'},
+  {k:'np',n:1,t:'Play a game on the North Pole court'}];
+const BP_WEEKLY=[{k:'w',n:10,t:'Win 10 games'},{k:'g',n:15,t:'Play 15 games'},{k:'pts',n:250,t:'Score 250 points'},{k:'threes',n:30,t:'Make 30 threes'},
+  {k:'dunks',n:20,t:'Dunk 20 times'},{k:'steals',n:20,t:'Get 20 steals'},{k:'blocks',n:15,t:'Block 15 shots'},{k:'ast',n:30,t:'Get 30 assists'},
+  {k:'on',n:5,t:'Finish 5 online games'},{k:'gr',n:5,t:'Get a B+ or better 5 times'},{k:'ankles',n:10,t:'Break 10 ankles'},{k:'perfects',n:30,t:'Hit 30 perfect releases'},
+  {k:'np',n:5,t:'Play 5 games on the North Pole court'}];
+const newBP=()=>({s:BP.id,xp:0,cf:[],cp:[],d:{i:-1,c:[],p:[]},w:{i:-1,c:[],p:[]}});
+function validBP(b){
+  if(!b||typeof b!=='object'||b.s!==BP.id)return newBP();
+  const tl=a=>Array.isArray(a)?[...new Set(a.map(x=>x|0).filter(x=>x>=1&&x<=BP.tiers))]:[];
+  const box=(o,pool,n)=>{if(!o||typeof o!=='object'||!Array.isArray(o.c)||!Array.isArray(o.p)||o.c.length!==n||o.c.some(c=>!pool[c|0]))return{i:-1,c:[],p:[]};
+    return{i:o.i|0,c:o.c.map(c=>c|0),p:o.c.map((c,j)=>Math.max(0,Math.min(pool[c|0].n,+o.p[j]||0)))};};
+  return{s:BP.id,xp:clamp(Math.floor(+b.xp||0),0,BP.tiers*BP.per),cf:tl(b.cf),cp:tl(b.cp),d:box(b.d,BP_DAILY,3),w:box(b.w,BP_WEEKLY,4)};
+}
 const ownsM=k=>!!k&&MASC_OWN.has(k);
 function myMascot(){const C=SAVE.career;if(S.career&&C&&ownsM(C.team))return C.team;return ownsM(PROF.mascot)?PROF.mascot:null;}
 function mascotFor(t){
@@ -678,7 +784,7 @@ function newSquad(){
   return{roster,cls:[],clsS:0,picks:3,start:roster.map(r=>r.id),on:[],plans:pl,plan:0};
 }
 // ---------- saved progress ----------
-const DEF_SAVE={t:0,titles:0,cWins:0,games:0,wins:0,onGames:0,onWins:0,threes:0,dunks:0,steals:0,blocks:0,points:0,legendWins:0,perfects:0,ankles:0,bestRating:1000,upPts:0,tix:0,attrs:{sho:60,spd:60,fin:60,def:60,reb:60},claimed:[]};
+const DEF_SAVE={t:0,titles:0,cWins:0,games:0,wins:0,onGames:0,onWins:0,threes:0,dunks:0,steals:0,blocks:0,points:0,legendWins:0,perfects:0,ankles:0,bestRating:1000,upPts:0,tix:0,xmas:0,gift:0,gifts:0,attrs:{sho:60,spd:60,fin:60,def:60,reb:60},claimed:[]};
 function normSave(o){
   const S_=Object.assign({},DEF_SAVE,o&&typeof o==='object'?o:{});
   S_.attrs=cleanAttrs(S_.attrs);S_.claimed=Array.isArray(S_.claimed)?S_.claimed.filter(id=>SHOP.some(it=>it.id===id)):[];
@@ -686,6 +792,7 @@ function normSave(o){
   S_.career=validCareer(S_.career);S_.squad=validSquad(S_.squad);S_.mc=validMC(S_.mc);
   S_.tixOwn=Array.isArray(S_.tixOwn)?S_.tixOwn.filter(x=>typeof x==='string').slice(0,200):[];
   S_.buzz=Array.isArray(S_.buzz)?S_.buzz.filter(b=>b&&typeof b==='object'&&typeof b.t==='string').slice(0,40):[];
+  S_.bp=validBP(S_.bp);S_.bpOwn=Array.isArray(S_.bpOwn)?[...new Set(S_.bpOwn.filter(x=>BP_ITEMS[x]))]:[];
   return S_;
 }
 const SAVE=normSave(store.get('save',{}));
@@ -715,7 +822,7 @@ function onlineTeam(){
   return out.slice(0,ROSTER_MAX);
 }
 const myPlan=()=>{const q=sq();return q.plans[q.plan]||DEF_PLAN();};
-const DEF_PROFILE={court:'classic',name:'',num:3,skin:2,hair:'buzz',hairCol:0,team:'blue',shoe:'#f4f4f4',band:'none',sleeve:'none',acc:[],ball:'classic',build:'SF',cel:'raise',trail:'none'};
+const DEF_PROFILE={court:'classic',name:'',num:3,skin:2,hair:'buzz',hairCol:0,team:'blue',shoe:'#f4f4f4',band:'none',sleeve:'none',acc:[],ball:'classic',build:'SF',cel:'raise',trail:'none',title:''};
 function normProf(o){
   const P=Object.assign({},DEF_PROFILE,o&&typeof o==='object'?o:{});
   if(typeof P.shoe==='number')P.shoe=SHOE_OPTS[P.shoe]||'#f4f4f4';
@@ -724,7 +831,7 @@ function normProf(o){
   if(!isHex(P.shoe))P.shoe='#f4f4f4';if(P.band!=='none'&&!isHex(P.band))P.band='none';if(P.sleeve!=='none'&&!isHex(P.sleeve))P.sleeve='none';
   if(!TEAM_OPTS[P.team]||P.team==='red')P.team='blue';if(OLD_BUILD[P.build])P.build=OLD_BUILD[P.build];if(!BUILDS[P.build])P.build='SF';if(!ALL_HAIR.includes(P.hair))P.hair='buzz';
   P.acc=Array.isArray(P.acc)?P.acc.filter(a=>ACC_NAMES[a]):[];if(!BALLS[P.ball])P.ball='classic';if(!COURTS[P.court])P.court='classic';
-  if(!CELS[P.cel])P.cel='raise';if(!TRAILS[P.trail])P.trail='none';
+  if(!CELS[P.cel])P.cel='raise';if(!TRAILS[P.trail])P.trail='none';if(!TITLES[P.title])P.title='';
   P.num=clamp(P.num|0,0,99);P.skin=clamp(P.skin|0,0,5);P.hairCol=clamp(P.hairCol|0,0,5);P.name=cleanName(P.name);
   return P;
 }
@@ -792,6 +899,8 @@ function applyLooks(){
   const mine=S.online?S.myTeam:0;
   setTeamLook(mine,PROF,S.mc&&SAVE.mc?SAVE.mc.attrs:SAVE.attrs);
   if(S.online&&NET.opp)setTeamLook(1-mine,NET.opp,NET.opp.a);
+  if(!S.online&&TEAMCOL[1].jersey===TEAM_CPU.jersey&&['xmas','sweater','maroon'].includes(PROF.team))Object.assign(TEAMCOL[1],{jersey:'#1f7a3a',shorts:'#0f4a22',trim:'#ffffff',ui:'#2fbf5a'});
+  if(xmasOn()&&!S.online)for(const p of T[1])if(!(p.acc||[]).includes('santa'))p.acc=(p.acc||[]).concat('santa');
   S.played=[];
   if(S.online){S.played=applyRoster(mine,onlineTeam());if(NET.opp&&NET.opp.tm&&NET.opp.tm.length)applyRoster(1-mine,NET.opp.tm);
     S.plans[mine]=myPlan();S.plans[1-mine]=(NET.opp&&NET.opp.pl)||DEF_PLAN();}
@@ -1657,14 +1766,14 @@ function checkOOB(){
 // ---------- online: host streams the game, guest sends controls (room presence) ----------
 const BST=['held','pass','shot','loose','tip'];
 const r2=v=>Math.round(v*100)/100;
-function profPacket(){return{r:CLOUD.prof&&typeof CLOUD.prof.rating==='number'?CLOUD.prof.rating:null,n:PROF.name,num:PROF.num,sk:PROF.skin,hc:PROF.hairCol,h:PROF.hair,t:PROF.team,sh:PROF.shoe,bd:PROF.band,sl:PROF.sleeve,ac:PROF.acc.slice(0,8),b:PROF.build,a:SAVE.attrs,u:CLOUD.user?CLOUD.user.id:null,cr:PROF.court,bl:PROF.ball,mc:myMascot(),ce:PROF.cel,tr:PROF.trail,
+function profPacket(){return{r:CLOUD.prof&&typeof CLOUD.prof.rating==='number'?CLOUD.prof.rating:null,n:PROF.name,num:PROF.num,sk:PROF.skin,hc:PROF.hairCol,h:PROF.hair,t:PROF.team,sh:PROF.shoe,bd:PROF.band,sl:PROF.sleeve,ac:PROF.acc.slice(0,8),b:PROF.build,a:SAVE.attrs,u:CLOUD.user?CLOUD.user.id:null,cr:PROF.court,bl:PROF.ball,mc:myMascot(),ce:PROF.cel,tr:PROF.trail,ti:PROF.title,
   tm:onlineTeam().map(r=>({n:r.n,p:r.pos,a:AK.map(k=>Math.round(r.a[k])),k:r.sk,h:r.h,c:r.hc,u:r.num})),pl:myPlan()};}
 function readProf(o){
   o=o||{};
   return{name:cleanName(o.n),num:clamp(o.num|0,0,99),skin:clamp(o.sk|0,0,5),hairCol:clamp(o.hc|0,0,5),hair:ALL_HAIR.includes(o.h)?o.h:'buzz',
     team:TEAM_OPTS[o.t]&&o.t!=='red'?o.t:'blue',shoe:isHex(o.sh)?o.sh:'#f4f4f4',band:isHex(o.bd)?o.bd:'none',sleeve:isHex(o.sl)?o.sl:'none',
     acc:Array.isArray(o.ac)?o.ac.filter(a=>ACC_NAMES[a]).slice(0,8):[],build:BUILDS[o.b]?o.b:OLD_BUILD[o.b]||'SF',a:cleanAttrs(o.a),
-    court:COURTS[o.cr]?o.cr:'classic',ball:BALLS[o.bl]?o.bl:'classic',mascot:MASCOTS[o.mc]?o.mc:null,cel:CELS[o.ce]?o.ce:'none',trail:TRAILS[o.tr]?o.tr:'none',
+    court:COURTS[o.cr]?o.cr:'classic',ball:BALLS[o.bl]?o.bl:'classic',mascot:MASCOTS[o.mc]?o.mc:null,cel:CELS[o.ce]?o.ce:'none',trail:TRAILS[o.tr]?o.tr:'none',title:TITLES[o.ti]?o.ti:'',
     tm:Array.isArray(o.tm)?o.tm.slice(0,ROSTER_MAX).map((x,i)=>x&&typeof x==='object'&&Array.isArray(x.a)?cleanRP({id:'o'+i,n:x.n,pos:x.p,a:{sho:x.a[0],spd:x.a[1],fin:x.a[2],def:x.a[3],reb:x.a[4]},sk:x.k,h:x.h,hc:x.c,num:x.u,pot:60}):null).filter(Boolean):[],
     pl:o.pl?cleanPlan(o.pl):DEF_PLAN(),
     uid:typeof o.u==='string'&&/^[0-9a-f-]{36}$/i.test(o.u)?o.u:null,rating:typeof o.r==='number'&&isFinite(o.r)?Math.round(clamp(o.r,0,5000)):null};
@@ -1883,6 +1992,7 @@ function showIntro(){
   else if(S.mc&&SAVE.mc){L.o='OVR '+ovrOf(SAVE.mc.attrs);L.s=S.mc.me.short.toUpperCase()+'  '+SAVE.mc.st.w+'-'+SAVE.mc.st.l;
     R={n:(S.mc.short||S.mc.name).toUpperCase(),r:(S.mc.rival?'RIVALRY  ·  ':'')+S.mc.l.toUpperCase(),rc:S.mc.rival?'#ff8a8a':'#ffd166',o:'TEAM '+Math.round(S.mc.r)};}
   else R={n:'CPU',r:diffName==='easy'?'ROOKIE':diffName==='hard'?'LEGEND':'PRO',rc:'#ffd166',o:'OVR '+(diff.ovr||74)};
+  if(!L.s&&PROF.title)L.s=TITLES[PROF.title].toUpperCase();if(S.online&&NET.opp&&NET.opp.title&&!R.s)R.s=TITLES[NET.opp.title].toUpperCase();
   S.slowT=0;S.intro={t:0,L,R,rk:S.online&&NET.ranked};rpReset();
 }
 function drawIntro(){
@@ -2421,6 +2531,16 @@ function addPlayer0(p,preview){
   if(p.band)addBox(-0.155,0.155,1.76,1.82,-0.155,0.155,p.band,body);
   if(acc.includes('goggles')){addBox(-0.152,0.152,1.72,1.75,-0.152,0.152,'#1b1b1b',body);addBox(-0.13,0.13,1.7,1.78,0.13,0.165,'#22d3ee',body);}
   if(acc.includes('crown')){const y=HAIR_TOP[st]||1.93;addBox(-0.12,0.12,y,y+0.06,-0.12,0.12,'#ffcc33',body);for(const x of[-0.1,0,0.1])addBox(x-0.025,x+0.025,y+0.06,y+0.11,-0.025,0.025,'#ffcc33',body);}
+  const xhy=HAIR_TOP[st]||1.93;
+  if(acc.includes('scarf')){addBox(-0.16,0.16,1.54,1.62,-0.16,0.16,'#c8102e',body);addBox(-0.161,0.161,1.57,1.59,-0.161,0.161,'#1f7a3a',body);addBox(0.03,0.11,1.28,1.55,0.15,0.19,'#c8102e',body);}
+  if(acc.includes('icechain')){addBox(-0.13,0.13,1.5,1.53,0.135,0.155,'#bfefff',body);addBox(-0.04,0.04,1.39,1.5,0.14,0.17,'#e6faff',body);}
+  if(acc.includes('cape')){addBox(-0.25,0.25,0.78,1.55,-0.2,-0.15,'#c8102e',body);addBox(-0.255,0.255,0.72,0.8,-0.205,-0.145,'#ffffff',body);}
+  if(acc.includes('rednose'))addBox(-0.035,0.035,1.7,1.76,0.14,0.19,'#ff2a2a',body);
+  if(acc.includes('earmuffs')&&!acc.includes('santa')){for(const sx of[-1,1])addBox(sx>0?0.13:-0.2,sx>0?0.2:-0.13,1.68,1.82,-0.06,0.06,'#f4f4f4',body);addBox(-0.17,0.17,xhy,xhy+0.035,-0.03,0.03,'#c8102e',body);}
+  if(acc.includes('santa')&&!acc.includes('crown')){addBox(-0.165,0.165,xhy-0.04,xhy+0.03,-0.165,0.165,'#ffffff',body);addBox(-0.13,0.13,xhy+0.03,xhy+0.13,-0.13,0.11,'#d4142a',body);
+    addBox(-0.08,0.08,xhy+0.13,xhy+0.21,-0.13,0.03,'#d4142a',body);addBox(-0.045,0.045,xhy+0.12,xhy+0.18,-0.22,-0.13,'#d4142a',body);addBox(-0.05,0.05,xhy+0.08,xhy+0.15,-0.29,-0.2,'#ffffff',body);}
+  if(acc.includes('antlers'))for(const sx of[-1,1]){addBox(sx*0.15-0.022,sx*0.15+0.022,xhy-0.04,xhy+0.2,-0.022,0.022,'#8a5a2b',body);addBox(Math.min(sx*0.15,sx*0.25),Math.max(sx*0.15,sx*0.25),xhy+0.1,xhy+0.135,-0.02,0.02,'#8a5a2b',body);addBox(sx*0.23-0.018,sx*0.23+0.018,xhy+0.1,xhy+0.21,-0.018,0.018,'#8a5a2b',body);}
+  if(acc.includes('star')){const sy=xhy+(acc.includes('santa')?0.26:0.1);addBox(-0.075,0.075,sy+0.05,sy+0.09,-0.02,0.02,'#ffd700',body);addBox(-0.02,0.02,sy,sy+0.15,-0.02,0.02,'#ffd700',body);addBox(-0.045,0.045,sy+0.025,sy+0.12,-0.021,0.021,'#fff3a8',body);}
 }
 function addBall(){
   const s=proj(ball.x,ball.y,ball.z);if(!s)return;const r=BALL_R*cam.F/s[2],hb=homeProf().ball,sk=BALLS[hb]||BALLS.classic;
@@ -2565,7 +2685,7 @@ function drawControls(){
 }
 
 // ---------- screens ----------
-const SCREENS=['menu','pause','over','locker','shop','upg','online','settings','lb','acct','appBox','career','team','mc'];
+const SCREENS=['pass','menu','pause','over','locker','shop','upg','online','settings','lb','acct','appBox','career','team','mc'];
 function hideAll(){for(const s of SCREENS)$(s).classList.add('hide');S.view='game';NET.lobbyOpen=false;}
 function show(id){hideAll();$(id).classList.remove('hide');}
 function setSeg(id,val){for(const b of $(id).children)b.classList.toggle('on',b.dataset.v===String(val));}
@@ -2577,6 +2697,8 @@ function refreshMenu(){
   $('rec').textContent=(SAVE.tix?'\u{1F39F} '+SAVE.tix+' tickets  ·  ':'')+(SAVE.games?'Record '+SAVE.wins+'-'+(SAVE.games-SAVE.wins)+(SAVE.onGames?'  ·  Online '+SAVE.onWins+'-'+(SAVE.onGames-SAVE.onWins):''):'');
   const n=claimable().length,sb=$('openShop');sb.textContent='Shop';if(n){const s=document.createElement('span');s.className='badge';s.textContent=n+' new';sb.appendChild(s);}
   const ub=$('openUpg');ub.textContent='Upgrades';if(SAVE.upPts>0){const s=document.createElement('span');s.className='badge';s.textContent=SAVE.upPts;ub.appendChild(s);}
+  const pb=$('openPass'),pn=bpClaimable();pb.textContent=(xmasOn()?'\u{1F384} ':'')+'HOLIDAY BATTLE PASS  \u00B7  TIER '+bpTier();if(pn){const s=document.createElement('span');s.className='badge';s.textContent=pn;pb.appendChild(s);}
+  $('xmasBar').classList.toggle('hide',!xmasOn());const gb=$('giftBtn');gb.disabled=!giftReady();gb.textContent=giftReady()?'\u{1F381} Open today\'s gift':'\u{1F381} Gift opened. Come back tomorrow!';
 }
 $('diffSeg').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;diffName=v;diff=DIFFS[v];store.set('diff',v);setSeg('diffSeg',v);});
 $('lenSeg').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(!v)return;toWin=+v;store.set('len',toWin);setSeg('lenSeg',v);});
@@ -2866,12 +2988,12 @@ function endGame(){
   let earned=0,cr=null,mr=null;if(S.online){SAVE.onGames++;if(win)SAVE.onWins++;earned=3+(win?3:0);SAVE.upPts+=earned;}
   else if(S.career&&SAVE.career){cr=careerResult(win,st);earned=cr.earned;}
   else if(S.mc&&SAVE.mc){mr=mcResult(win,st,gr);}
-  const tix=tixFor(win,gr);SAVE.tix+=tix;
+  const tix=tixFor(win,gr);SAVE.tix+=tix;if(xmasOn())SAVE.xmas++;const bpr=bpGame(win,st,gr);
   const grow=S.mc?'':teamGrow(st,win,S.career?1:0.5);
   saveSave();
   const fresh=claimable().filter(id=>!before.includes(id)).map(id=>SHOP.find(it=>it.id===id).name);
   const stats='You scored '+st.pts+'  ·  3PT '+st.threes+'  ·  Dunks '+st.dunks+'  ·  Reb '+st.reb+'  ·  Ast '+st.ast+'  ·  Steals '+st.steals+'  ·  Blocks '+st.blocks+
-    (earned?'\n+'+earned+' upgrade points':'')+'\n+'+tix+' tickets'+(mr?'\n'+mr.text:'')+(grow?'\n'+grow:'');
+    (earned?'\n+'+earned+' upgrade points':'')+'\n+'+tix+' tickets'+(bpr?'\n'+bpr.text:'')+(mr?'\n'+mr.text:'')+(grow?'\n'+grow:'');
   const champ=cr&&SAVE.career.champ===SAVE.career.team&&SAVE.career.phase==='off';
   showOver(win?(champ?'CHAMPIONS!':mr&&mr.champ?mr.champ:'YOU WIN!'):S.online?'YOU LOSE':(S.career||S.mc)?TEAMCOL[1].name+' WIN':'CPU WINS',win?'#7dffa0':'#ff8a8a',scoreLine(),stats+(cr&&cr.note?'\n'+cr.note:''),fresh.length?'Unlocked in the Shop: '+fresh.join(', '):'',S.online);
   const g=$('ovGrade');g.textContent='Your grade: '+gr.g;g.style.color=gr.c;
@@ -2883,6 +3005,7 @@ function endGame(){
 function toMenu(){
   if(NET.mr)leaveMatch(false);
   S.career=null;S.cCourt=null;S.mc=null;S.watch=false;S.env=null;if(RP.play){RP.play.done=null;rpEnd();}setFull(false);
+  if(xmasOn())S.env={wx:'snow',tod:'day',wind:0.5};
   S.online=false;S.human=[true,false];S.myTeam=0;S.attract=true;S.paused=false;S.score=[0,0];S.winner=null;S.texts=[];S.ended=false;
   applyLooks();show('menu');refreshMenu();setupCheck(Math.random()<0.5?0:1);
 }
@@ -2926,7 +3049,7 @@ function courtPicker(id,after){
   }
   el.appendChild(hint);
 }
-const ownedVals=kind=>SHOP.filter(it=>it.kind===kind&&owned(it.id)).map(it=>it.val).concat(tixVals(kind));
+const ownedVals=kind=>SHOP.filter(it=>it.kind===kind&&owned(it.id)).map(it=>it.val).concat(tixVals(kind),bpVals(kind));
 function saveProf(){store.set('profile',PROF);cloudSync();applyLooks();refreshLocker();}
 function refreshLocker(){
   if(document.activeElement!==$('pName'))$('pName').value=PROF.name;
@@ -2942,8 +3065,9 @@ function refreshLocker(){
   chips('pAcc',ownedVals('acc').map(v=>({v,label:ACC_NAMES[v]})),v=>PROF.acc.includes(v),v=>{PROF.acc=PROF.acc.includes(v)?PROF.acc.filter(a=>a!==v):PROF.acc.concat(v);},'Win Shop challenges to unlock accessories.');
   courtPicker('pCourt',saveProf);
   chips('pBall',['classic'].concat(ownedVals('ball')).map(v=>({v,label:BALLS[v].name})),v=>PROF.ball===v,v=>{PROF.ball=v;},'');
-  chips('pCel',['none','raise'].concat(tixVals('cel')).map(v=>({v,label:CELS[v].n})),v=>PROF.cel===v,v=>{PROF.cel=v;LP.cel=v==='none'?null:{k:v,t0:now_()};},'');
-  chips('pTrail',['none'].concat(tixVals('trail')).map(v=>({v,label:TRAILS[v].n})),v=>PROF.trail===v,v=>{PROF.trail=v;},'');
+  chips('pCel',['none','raise'].concat(tixVals('cel'),bpVals('cel')).map(v=>({v,label:CELS[v].n})),v=>PROF.cel===v,v=>{PROF.cel=v;LP.cel=v==='none'?null:{k:v,t0:now_()};},'');
+  chips('pTrail',['none'].concat(tixVals('trail'),bpVals('trail')).map(v=>({v,label:TRAILS[v].n})),v=>PROF.trail===v,v=>{PROF.trail=v;},'');
+  chips('pTitle',[''].concat(bpVals('title')).map(v=>({v,label:v?TITLES[v]:'None'})),v=>PROF.title===v,v=>{PROF.title=v;},'');
 }
 $('pHair').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){PROF.hair=v;saveProf();}});
 $('pBuild').addEventListener('click',e=>{const v=e.target.dataset&&e.target.dataset.v;if(v){PROF.build=v;saveProf();}});
@@ -2957,7 +3081,7 @@ $('lockDone').onclick=()=>{$('pName').blur();show('menu');refreshMenu();};
 // --- Shop ---
 function equipped(it){
   switch(it.kind){case 'acc':return PROF.acc.includes(it.val);case 'hair':return PROF.hair===it.val;case 'team':return PROF.team===it.val;
-    case 'cel':return PROF.cel===it.val;case 'trail':return PROF.trail===it.val;
+    case 'cel':return PROF.cel===it.val;case 'trail':return PROF.trail===it.val;case 'title':return PROF.title===it.val;
     case 'shoe':return PROF.shoe===it.val;case 'band':return PROF.band===it.val;case 'sleeve':return PROF.sleeve===it.val;case 'ball':return PROF.ball===it.val;}return false;
 }
 function equip(it){
@@ -3043,12 +3167,15 @@ async function loadOwned(){
     ADS.paid=data.some(r=>(r.amount_cents|0)>0);store.set('paid',ADS.paid);
     const now=new Set();for(const r of data)if(r.item&&r.item.startsWith('m_')&&MASCOTS[r.item.slice(2)])now.add(r.item.slice(2));
     const fresh=[...now].filter(k=>!MASC_OWN.has(k));MASC_OWN=now;store.set('mascots',[...now]);
+    const prem=data.some(r=>r.item===BP.key),premNew=prem&&!BP_PREM;BP_PREM=prem;store.set('bpPrem_'+BP.id,prem);
+    if(premNew){toast('PREMIUM PASS UNLOCKED! Claim your gold rewards.',5000,'#e8a213');refreshMenu();}
+    if(!$('pass').classList.contains('hide'))renderPass();
     if(fresh.length){
       if(!ownsM(PROF.mascot)){PROF.mascot=fresh[0];store.set('profile',PROF);cloudSync();}
       toast('MASCOT UNLOCKED: '+MASCOTS[fresh[0]].n+'! It cheers at your games.',5000);
     }
     if(!$('shop').classList.contains('hide'))renderMascots();
-    return fresh.length;
+    return fresh.length+(premNew?1:0);
   }catch(e){return 0;}
 }
 async function afterPayment(){
@@ -3224,6 +3351,117 @@ function renderTix(){
     row.appendChild(chip);row.appendChild(mid);row.appendChild(btn);el.appendChild(row);
   }
 }
+// ---------- Holiday Battle Pass: level up by playing and finishing challenges ----------
+function bpLive(){return Date.now()<BP.end;}
+function seeded(n){let a=n>>>0;return()=>{a=(a+0x6D2B79F5)>>>0;let t=a;t=Math.imul(t^t>>>15,t|1);t^=t+Math.imul(t^t>>>7,t|61);return((t^t>>>14)>>>0)/4294967296;};}
+function chalPick(pool,k,seed){const r=seeded(seed),a=pool.map((c,i)=>i);for(let i=a.length-1;i>0;i--){const j=(r()*(i+1))|0;[a[i],a[j]]=[a[j],a[i]];}return a.slice(0,k);}
+function bpState(){
+  if(!SAVE.bp||SAVE.bp.s!==BP.id)SAVE.bp=newBP();const b=SAVE.bp,d=dayNo(),w=weekNo();
+  if(b.d.i!==d){const c=chalPick(BP_DAILY,3,d*7+11);b.d={i:d,c,p:c.map(()=>0)};}
+  if(b.w.i!==w){const c=chalPick(BP_WEEKLY,4,w*13+5);b.w={i:w,c,p:c.map(()=>0)};}
+  return b;
+}
+function bpTier(){return Math.min(BP.tiers,Math.floor(bpState().xp/BP.per));}
+function bpVals(kind){return(SAVE.bpOwn||[]).filter(id=>BP_ITEMS[id]&&BP_ITEMS[id][0]===kind).map(id=>BP_ITEMS[id][1]);}
+function bpItem(id){
+  const d=BP_ITEMS[id];if(!d)return null;const[kind,val,n0]=d;
+  const n=n0||(kind==='ball'?BALLS[val].name+' ball':kind==='trail'?TRAILS[val].n+' trail':kind==='cel'?CELS[val].n:kind==='acc'?ACC_NAMES[val]:kind==='title'?'Title: '+TITLES[val]:val);
+  return{id,kind,val,n};
+}
+function bpReward(t,prem){return BP_TRACK[t-1][prem?1:0];}
+function rwName(r){if(r.startsWith('t:'))return r.slice(2)+' tickets';if(r.startsWith('p:'))return r.slice(2)+' stat points';const it=bpItem(r);return it?it.n:r;}
+// XP for a finished game, plus challenge progress. Returns the line shown on the results screen.
+function bpGame(win,st,gr){
+  if(!bpLive())return null;
+  const b=bpState(),t0=bpTier(),np=courtT()===COURTS.northpole?1:0;
+  const v=Object.assign({g:1,w:win?1:0,on:S.online?1:0,gr:gr.n>=4?1:0,np},st);
+  let xp=150+(win?100:0)+25*gr.n+(S.online?100:(S.career||S.mc)?50:0)+(np&&xmasOn()?50:0);const done=[];
+  for(const[box,pool,rw]of[[b.d,BP_DAILY,BP.dXp],[b.w,BP_WEEKLY,BP.wXp]])box.c.forEach((ci,j)=>{
+    const c=pool[ci];if(!c||box.p[j]>=c.n)return;box.p[j]=Math.min(c.n,box.p[j]+(v[c.k]||0));if(box.p[j]>=c.n){xp+=rw;done.push(c.t);}});
+  b.xp=Math.min(BP.tiers*BP.per,b.xp+xp);const t1=bpTier();
+  if(t1>t0)setTimeout(()=>toast('\u{1F384} BATTLE PASS TIER '+t1+'! Claim your rewards.',4500,'#c8102e'),700);
+  return{xp,text:'+'+xp+' battle pass XP'+(t1>t0?'  \u00B7  TIER '+t1+'!':'')+(done.length?'\nChallenge done: '+done.join(', '):'')};
+}
+function bpCan(t,prem){const b=bpState();return t>=1&&t<=bpTier()&&!(prem?b.cp:b.cf).includes(t)&&(!prem||BP_PREM);}
+function bpClaim(t,prem,quiet){
+  if(!bpCan(t,prem))return false;const b=bpState(),r=bpReward(t,prem);(prem?b.cp:b.cf).push(t);
+  if(r.startsWith('t:'))SAVE.tix+=+r.slice(2);else if(r.startsWith('p:'))SAVE.upPts+=+r.slice(2);else if(!SAVE.bpOwn.includes(r))SAVE.bpOwn.push(r);
+  if(!quiet){saveSave();toast('Got: '+rwName(r));renderPass();refreshMenu();}
+  return true;
+}
+function bpClaimAll(){
+  let n=0;for(let t=1;t<=bpTier();t++){if(bpClaim(t,false,true))n++;if(bpClaim(t,true,true))n++;}
+  if(n){saveSave();toast(n+(n===1?' reward':' rewards')+' claimed! Equip them here or in the Locker Room.');}renderPass();refreshMenu();
+}
+function bpClaimable(){let n=0;const T_=bpTier();for(let t=1;t<=T_;t++){if(bpCan(t,false))n++;if(bpCan(t,true))n++;}return n;}
+const ACC_ICON={santa:'\u{1F385}',antlers:'\u{1F98C}',rednose:'\u{1F534}',scarf:'\u{1F9E3}',earmuffs:'\u{1F3A7}',star:'\u2B50',cape:'\u{1F9E5}',icechain:'\u{1F48E}'};
+function bpChip(r){
+  const c=el_('div','chip'),icon=(t,bg)=>{c.textContent=t;c.style.cssText+='display:flex;align-items:center;justify-content:center;font-size:17px;background:'+(bg||'rgba(255,255,255,.08)');};
+  if(r.startsWith('t:')){icon('\u{1F39F}');return c;}if(r.startsWith('p:')){icon('\u2B06','rgba(125,255,160,.15)');return c;}
+  const it=bpItem(r);if(!it)return c;
+  if(it.kind==='ball'){const sk=BALLS[it.val];c.classList.add('ballc');c.style.background='radial-gradient(circle at 35% 35%,'+sk.a+','+sk.b+')';}
+  else if(it.kind==='trail'){const t=TRAILS[it.val];c.style.background='linear-gradient(90deg,'+(t.c2||'rgba(0,0,0,0)')+' 0 50%,'+t.c+' 50%)';}
+  else if(it.kind==='team'){const o=TEAM_OPTS[it.val];c.style.background='linear-gradient(180deg,'+o[0]+' 0 62%,'+o[1]+' 62%)';}
+  else if(it.kind==='cel')icon('\u2605','rgba(255,209,102,.12)');
+  else if(it.kind==='title')icon('\u{1F3F7}','rgba(143,188,255,.15)');
+  else if(it.kind==='acc')icon(ACC_ICON[it.val]||'\u2728');
+  else c.style.background=it.val;
+  return c;
+}
+function renderPass(){
+  const b=bpState(),T_=bpTier(),live=bpLive(),days=Math.max(0,Math.ceil((BP.end-Date.now())/864e5));
+  $('bpSeason').textContent=BP.name+'  \u00B7  '+(live?days+(days===1?' day':' days')+' left':'Season over');
+  $('bpTierN').textContent=T_;const maxed=T_>=BP.tiers,into=maxed?BP.per:b.xp-T_*BP.per;
+  $('bpXpTxt').textContent=maxed?'Max tier! You finished the pass.':into+' / '+BP.per+' XP to tier '+(T_+1);
+  $('bpXpBar').style.width=clamp(100*into/BP.per,0,100)+'%';
+  const nItems=BP_TRACK.filter(x=>BP_ITEMS[x[1]]).length;
+  $('bpPremTxt').textContent='Adds a gold reward on all '+BP.tiers+' tiers: '+nItems+' holiday cosmetics (jerseys, balls, trails, celebrations, Santa gear and titles) plus tickets and stat points. You get every tier you already reached.';
+  $('bpBuy').classList.toggle('hide',BP_PREM||!live);$('bpPremOn').classList.toggle('hide',!BP_PREM);
+  if(!BP_PREM&&!live)$('bpMsg').textContent='This season has ended.';
+  const msLeft=864e5-((Date.now()-tzOff())%864e5),wd=7-((dayNo()+3)%7);
+  $('bpDayLeft').textContent='new ones in '+Math.max(1,Math.ceil(msLeft/36e5))+'h';$('bpWeekLeft').textContent='new ones in '+wd+(wd===1?' day':' days');
+  const chal=(id,box,pool,rw)=>{const el=$(id);el.textContent='';box.c.forEach((ci,j)=>{
+    const c=pool[ci];if(!c)return;const have=Math.min(box.p[j],c.n),done=have>=c.n;
+    const row=el_('div','chal'+(done?' done':'')),mid=el_('div');mid.appendChild(el_('div','nm2',(done?'\u2713 ':'')+c.t));
+    const bar=el_('div','bar'),f=el_('i');f.style.width=(100*have/c.n)+'%';bar.appendChild(f);mid.appendChild(bar);mid.appendChild(el_('div','ds',have+' / '+c.n));
+    row.appendChild(mid);row.appendChild(el_('div','xp','+'+rw+' XP'));el.appendChild(row);});};
+  chal('bpDaily',b.d,BP_DAILY,BP.dXp);chal('bpWeekly',b.w,BP_WEEKLY,BP.wXp);
+  const el=$('bpTrack');el.textContent='';
+  for(let t=1;t<=BP.tiers;t++){
+    const row=el_('div','bprow'+(t<=T_?' got':'')+(t===T_+1?' cur':''));row.appendChild(el_('div','tn',String(t)));
+    for(const prem of[false,true]){
+      const r=bpReward(t,prem),cell=el_('div','bpc'+(prem?' p':'')),claimed=(prem?b.cp:b.cf).includes(t);
+      cell.appendChild(bpChip(r));cell.appendChild(el_('div','rn',rwName(r)));const btn=el_('button','sm');
+      if(claimed){const it=bpItem(r);
+        if(it){const on=equipped(it);btn.textContent=on?(it.kind==='acc'?'Wearing':'Equipped'):'Equip';if(on)btn.classList.add('on');
+          btn.onclick=()=>{equip(it);renderPass();};if(on&&it.kind!=='acc')btn.disabled=true;}
+        else{btn.textContent='\u2713 Got';btn.disabled=true;}}
+      else if(t>T_){btn.textContent='\u{1F512}';btn.disabled=true;cell.classList.add('lk');}
+      else if(prem&&!BP_PREM){btn.textContent='\u{1F512} Premium';btn.disabled=true;cell.classList.add('lk');}
+      else{btn.textContent='Claim';btn.classList.add('go');btn.onclick=()=>bpClaim(t,prem);}
+      cell.appendChild(btn);row.appendChild(cell);
+    }
+    el.appendChild(row);
+  }
+  $('bpClaimAll').classList.toggle('hide',!bpClaimable());
+}
+$('openPass').onclick=()=>{show('pass');renderPass();loadOwned();const cur=$('bpTrack').querySelector('.cur');if(cur)setTimeout(()=>cur.scrollIntoView({block:'center'}),30);};
+$('bpDone').onclick=()=>{show('menu');refreshMenu();};
+$('bpClaimAll').onclick=bpClaimAll;
+$('bpBuy').onclick=()=>{if(!bpLive()){$('bpMsg').textContent='This season has ended.';return;}buyItem(BP.key,'bpMsg');};
+// ---------- holiday event: a free gift every day ----------
+function giftReady(){return xmasOn()&&SAVE.gift!==dayNo();}
+function openGift(){
+  if(!giftReady())return;const d=dayNo(),dt=new Date(),xmasDay=dt.getMonth()===11&&dt.getDate()===25,r=seeded(d*31+7)();
+  let msg;SAVE.gift=d;SAVE.gifts++;
+  if(xmasDay){SAVE.tix+=500;if(bpLive())bpState().xp=Math.min(BP.tiers*BP.per,bpState().xp+1000);SAVE.upPts+=3;msg='MERRY CHRISTMAS! +500 tickets, +3 stat points'+(bpLive()?' and +1000 pass XP':'')+'!';}
+  else if(r<0.45){const n=50+Math.round(seeded(d)()*10)*10;SAVE.tix+=n;msg='\u{1F381} +'+n+' tickets!';}
+  else if(r<0.85&&bpLive()){bpState().xp=Math.min(BP.tiers*BP.per,bpState().xp+300);msg='\u{1F381} +300 battle pass XP!';}
+  else{SAVE.upPts+=1;msg='\u{1F381} +1 stat point!';}
+  saveSave();toast(msg,4500,'#c8102e');refreshMenu();
+}
+$('giftBtn').onclick=openGift;
+if(xmasOn()&&S.attract)S.env={wx:'snow',tod:'day',wind:0.5};
 // ---------- celebrations after you score ----------
 function celOf(t){if(S.attract)return'none';if(t===S.myTeam)return PROF.cel||'raise';if(S.online&&NET.opp)return NET.opp.cel||'none';return'none';}
 function celPose(p){
@@ -3240,6 +3478,10 @@ function celPose(p){
     case 'spin':{const e=clamp(u/1.1,0,1);return{a:[-1.5*w,-1.5*w],df:e*e*(3-2*e)*TAU};}
     case 'hop':return{a:[-2.6*w,-2.6*w],dy:Math.abs(Math.sin(u*8))*0.38*w};
     case 'shush':return{a:[-0.1*w,-2.25*w],P:[0.14*w,0,0]};
+    case 'roof':{const k=Math.abs(Math.sin(u*9));return{a:[(-2.4-0.7*k)*w,(-2.4-0.7*k)*w],P:[-0.05*w,0,0.04*w],dy:0.06*k*w};}
+    case 'clap':return{a:[(-1.35+0.22*s)*w,(-1.35-0.22*s)*w],P:[0.1*w,0,0]};
+    case 'salute':return{a:[-0.05*w,-2.55*w],P:[-0.06*w,0,0]};
+    case 'dance':return{a:[(-1.6+0.55*s)*w,(-1.6-0.55*s)*w],P:[0.04*w,0.14*s*w,0.06*w],dy:Math.abs(Math.sin(u*10))*0.12*w};
   }
   return null;
 }
@@ -3258,7 +3500,7 @@ function drawTrail(r){
   const pts=ball.tr2.map(q=>proj(q[0],q[1],q[2]));
   ctx.lineCap='round';
   for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];if(!a||!b)continue;const k=i/pts.length;
-    ctx.globalAlpha=0.08+0.55*k;ctx.strokeStyle=tc.c==='rainbow'?'hsl('+((i*22+S.t*200)%360)+',95%,60%)':tc.c;ctx.lineWidth=Math.max(1,r*1.3*k);
+    ctx.globalAlpha=0.08+0.55*k;ctx.strokeStyle=tc.c==='rainbow'?'hsl('+((i*22+S.t*200)%360)+',95%,60%)':tc.c2&&i%4<2?tc.c2:tc.c;ctx.lineWidth=Math.max(1,r*1.3*k);
     ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();}
   ctx.globalAlpha=1;
 }
@@ -3326,7 +3568,9 @@ $('pReplay').onclick=()=>{const fr=RP.buf.slice(-180);if(fr.length<10)return;hid
 // ---------- weather and time of day (outdoor courts, games vs the CPU) ----------
 let WXS=store.get('wx','clear'),TODS=store.get('tod','day');if(!['clear','wind','rain','snow'].includes(WXS))WXS='clear';if(!['day','sunset','night'].includes(TODS))TODS='day';
 function envFor(){
-  if(courtT().kind!=='out')return null;if(WXS==='clear'&&TODS==='day')return null;
+  if(courtT().kind!=='out')return null;
+  if(courtT().snow)return{wx:'snow',tod:TODS,wind:(Math.random()<0.5?-1:1)*rnd(0.5,1.2)};
+  if(WXS==='clear'&&TODS==='day')return null;
   const sg=Math.random()<0.5?-1:1;return{wx:WXS,tod:TODS,wind:WXS==='wind'?sg*rnd(2.4,4.4):WXS==='rain'||WXS==='snow'?sg*rnd(0.5,1.2):0};
 }
 function drawEnv(){
