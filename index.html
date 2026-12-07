@@ -3518,17 +3518,21 @@ function rpRec(dt){
   RP.acc+=dt;if(RP.acc>=1/30){RP.acc=0;RP.buf.push(rpFrame());if(RP.buf.length>270)RP.buf.shift();}
   const t=now_();
   for(const p of RP.pend.slice()){
-    if(t<p.at)continue;RP.pend.splice(RP.pend.indexOf(p),1);
-    const fr=RP.buf.filter(f=>f.t>=p.at-4.6);if(fr.length<15)continue;
+    if(t<p.at)continue;
+    // an automatic instant replay waits for a dead ball (up to 7 s) so it never cuts into a live play, like the shot after a crossover
+    const wantAuto=p.auto&&(SET.rep||'auto')==='auto'&&!S.online&&!S.watch;
+    if(wantAuto&&t-p.at<7&&!(['check','score','dead','andone'].includes(S.mode)&&ball.state!=='shot'))continue;
+    RP.pend.splice(RP.pend.indexOf(p),1);
+    const fr=RP.buf.filter(f=>f.t>=p.at-4.6&&f.t<=p.at+4);if(fr.length<15)continue;
     RP.hls.push({label:p.label,w:p.w,at:p.at,frames:fr});
     if(RP.hls.length>10){RP.hls.sort((a,b)=>b.w-a.w);RP.hls.length=8;}
-    if(p.auto&&(SET.rep||'auto')==='auto'&&!S.online&&!S.watch&&!S.paused&&!RP.play&&t-RP.lastAuto>35&&S.winner==null){RP.lastAuto=t;rpStart([{label:'REPLAY: '+p.label,frames:fr}],'instant');}
+    if(wantAuto&&t-p.at<7&&!S.paused&&!RP.play&&t-RP.lastAuto>35&&S.winner==null){RP.lastAuto=t;rpStart([{label:'REPLAY: '+p.label,frames:fr}],'instant');}
   }
 }
 function rpStart(clips,kind,done){
   if(!clips.length){if(done)done();return;}
   RP.live={p:ALL.map(p=>Object.assign({},p)),b:Object.assign({},ball),s:S.score,off:S.off,rimT:S.rimT,netT:S.netT,cam:Object.assign({},cam)};
-  RP.play={clips,ci:0,t:0,kind,done,sp:kind==='instant'?0.6:0.8};cam.snap=1;joy.id=null;joy.x=joy.y=0;
+  RP.play={clips,ci:0,t:0,kind,done,sp:kind==='instant'?0.6:0.8};cam.snap=1;S.slowT=0;joy.id=null;joy.x=joy.y=0;
 }
 function rpApply(f,g,k){
   const L=(a,b)=>a+(b-a)*k;

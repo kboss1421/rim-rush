@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Download Rim Rush</title>
+<meta name="description" content="Download Rim Rush, the free 3v3 and 5v5 basketball game, for Android, iPhone and PC.">
+<meta property="og:title" content="Download Rim Rush">
+<meta property="og:description" content="Free 3v3 and 5v5 basketball. Play online, build a career, and grab the Holiday Battle Pass.">
+<meta property="og:image" content="https://kboss1421.github.io/rim-rush/icon-512.png">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{color-scheme:dark}
+  *{box-sizing:border-box}
+  body{margin:0;min-height:100vh;background:radial-gradient(circle at 50% -10%,#3a1f6b 0,#0c0e24 60%);color:#e8eaf6;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+  main{max-width:520px;margin:0 auto;padding:32px 20px calc(40px + env(safe-area-inset-bottom));text-align:center}
+  .icon{width:112px;height:112px;border-radius:26px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+  h1{margin:16px 0 2px;font-size:38px;font-style:italic;font-weight:900;letter-spacing:1px;color:#ff8a1f}
+  .tag{opacity:.8;margin:0 0 6px}
+  .xmas{display:inline-block;margin:8px 0 18px;padding:6px 14px;border-radius:999px;background:rgba(200,16,46,.25);border:1px solid rgba(255,255,255,.18);font-size:14px;font-weight:700}
+  .card{background:rgba(18,22,52,.9);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:18px;margin:14px 0;text-align:left}
+  .card.me{border-color:#ffd166;box-shadow:0 0 0 2px rgba(255,209,102,.35)}
+  .card h2{margin:0 0 4px;font-size:20px}
+  .yours{float:right;font-size:12px;font-weight:800;color:#241600;background:#ffd166;border-radius:8px;padding:2px 8px}
+  .btn{display:block;width:100%;margin:12px 0 4px;padding:15px;border:0;border-radius:16px;text-align:center;font-weight:900;font-size:18px;font-style:italic;color:#fff;text-decoration:none;cursor:pointer;
+    background:linear-gradient(180deg,#ff9a3d,#f05a0a);box-shadow:0 5px 0 #a23a02}
+  .btn.blue{background:linear-gradient(180deg,#5aa0ff,#2d6fe0);box-shadow:0 5px 0 #1a4597}
+  .btn.green{background:linear-gradient(180deg,#3ad07a,#1d9a50);box-shadow:0 5px 0 #0f6332}
+  ol{margin:8px 0 0;padding-left:22px;font-size:14px;opacity:.85}
+  li{margin:3px 0}
+  .muted{opacity:.6;font-size:13px}
+  a{color:#8fbcff}
+</style>
+</head>
+<body>
+<main>
+  <img class="icon" src="icon-512.png" alt="Rim Rush">
+  <h1>RIM RUSH</h1>
+  <p class="tag">Free 3v3 and 5v5 basketball. Play online, build your career, run a franchise.</p>
+  <div class="xmas">&#10052; Holiday event and Battle Pass live until Jan 15</div>
+
+  <div class="card" id="android">
+    <span class="yours hide-me">YOUR PHONE</span>
+    <h2>Android</h2>
+    <a class="btn green" href="RimRush.apk" download="RimRush.apk">DOWNLOAD FOR ANDROID</a>
+    <ol>
+      <li>If Chrome says the file might be harmful, tap <b>Download anyway</b>.</li>
+      <li>Open the download and tap <b>Install</b>. If asked, allow installs from your browser.</li>
+      <li>Open <b>Rim Rush</b> from your home screen. It updates by itself.</li>
+    </ol>
+  </div>
+
+  <div class="card" id="iphone">
+    <span class="yours hide-me">YOUR PHONE</span>
+    <h2>iPhone and iPad</h2>
+    <a class="btn blue" href="RimRush.mobileconfig">DOWNLOAD FOR IPHONE</a>
+    <ol>
+      <li>Open this page in <b>Safari</b> and tap the button, then <b>Allow</b>.</li>
+      <li>Open <b>Settings</b>, tap <b>Profile Downloaded</b>, then <b>Install</b>.</li>
+      <li>Rim Rush appears on your home screen and plays full screen.</li>
+    </ol>
+    <p class="muted">Or in Safari: tap Share, then <b>Add to Home Screen</b>.</p>
+  </div>
+
+  <div class="card" id="pc">
+    <span class="yours hide-me">YOUR DEVICE</span>
+    <h2>PC and Mac</h2>
+    <button class="btn" id="pcInstall">INSTALL ON THIS COMPUTER</button>
+    <ol id="pcSteps">
+      <li>Open this page in <b>Chrome</b> or <b>Edge</b>.</li>
+      <li>Click the <b>install icon</b> at the right end of the address bar (or menu &rsaquo; <b>Apps</b> &rsaquo; <b>Install Rim Rush</b>).</li>
+      <li>Rim Rush gets its own window and a desktop / Start menu shortcut.</li>
+    </ol>
+  </div>
+
+  <a class="btn" href="./" style="margin-top:18px">PLAY NOW IN YOUR BROWSER</a>
+  <p class="muted" style="margin-top:18px">Free to play. Optional purchases: <a href="info.html">prices, refunds and contact</a>.</p>
+</main>
+<script>
+  const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1),isAnd=/Android/i.test(ua);
+  const mine=isIOS?'iphone':isAnd?'android':'pc',main=document.querySelector('main');
+  for(const id of['android','iphone','pc']){const c=document.getElementById(id),tag=c.querySelector('.yours');if(id===mine){c.classList.add('me');main.insertBefore(c,document.querySelector('.card'));}else tag.remove();}
+  let evt=null;
+  addEventListener('beforeinstallprompt',e=>{e.preventDefault();evt=e;});
+  document.getElementById('pcInstall').onclick=async()=>{
+    if(evt){evt.prompt();try{await evt.userChoice;}catch(e){}evt=null;return;}
+    document.getElementById('pcSteps').style.outline='2px solid #ffd166';document.getElementById('pcSteps').style.borderRadius='8px';
+    document.getElementById('pcSteps').scrollIntoView({behavior:'smooth',block:'center'});
+  };
+  if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script>
+</body>
+</html>
